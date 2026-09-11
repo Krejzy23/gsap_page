@@ -26,7 +26,7 @@ const Focus = () => {
       </div>
       <div className="pointer-events-none absolute right-[16%] top-0 h-full w-px bg-white/10" />
 
-      <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col px-6 py-28 md:px-10 md:py-32">
+      <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col px-6 py-14 md:px-10 md:py-20">
         <div className="flex items-start justify-between gap-6 border-b border-white/15 pb-6">
           <div>
             <p className="focus-eyebrow text-xs uppercase tracking-[0.28em] text-[#FC2207]">Design principles</p>
@@ -37,7 +37,7 @@ const Focus = () => {
           </p>
         </div>
 
-        <div className="grid flex-1 gap-10 py-10 md:grid-cols-[minmax(0,1fr)_minmax(15rem,0.55fr)] md:items-center md:py-14">
+        <div className="grid flex-1 gap-10 py-10 md:grid-cols-[minmax(0,1fr)_minmax(15rem,0.55fr)] md:items-center md:py-6">
           <div className="border-l border-white/15 pl-5 md:pl-8">
             <ul>
               {items.map((item, index) => {
@@ -57,7 +57,7 @@ const Focus = () => {
                         {item.number}
                       </span>
                       <span className={`h-px flex-1 origin-left bg-[#FC2207] transition-transform duration-500 ${isActive ? "scale-x-100" : "scale-x-0"}`} />
-                      <span className={`uppercase leading-none transition-all duration-500 ${item.style} ${isActive ? "translate-x-0 text-white" : "-translate-x-3 text-white/30 group-hover:text-white/65"} text-[clamp(1.85rem,5vw,4.5rem)]`}>
+                      <span className={`uppercase leading-none transition-all duration-500 ${item.style} ${isActive ? "translate-x-0 text-white" : "-translate-x-3 text-white/30 group-hover:text-white/65"} text-[clamp(1.85rem,5vw,3.8rem)]`}>
                         {item.text}
                       </span>
                     </button>

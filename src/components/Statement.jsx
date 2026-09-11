@@ -64,21 +64,21 @@ const Statement = () => {
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl">
-        <div className="flex items-center justify-between border-b border-current/20 pb-5 font-roboto text-[0.65rem] uppercase tracking-[0.25em] text-current/55 md:text-xs">
+        <div className="flex items-center justify-between border-b border-current/20  font-roboto text-[0.65rem] uppercase tracking-[0.25em] text-current/55 mt-5 md:text-xs">
           <span>// 01 — Manifest</span>
           <span>Scroll to decode</span>
         </div>
 
-        <div className="relative py-14 md:py-20">
+        <div className="relative py-28 md:py-24">
           <div ref={axisRef} className="absolute left-0 top-1/2 h-px w-full bg-[#FC2207]" />
           <div className="relative uppercase leading-[0.8]">
-            <p ref={line1} className="font-playfair text-[clamp(2.5rem,7vw,7rem)] tracking-[-0.055em] text-current/70">
+            <p ref={line1} className="font-playfair text-[clamp(2.2rem,7vw,7rem)] tracking-[-0.055em] px-12 text-current/70">
               Design is not
             </p>
-            <p ref={line2} className="ml-[8%] mt-3 font-roboto text-[clamp(3rem,10vw,10rem)] font-semibold tracking-[-0.08em] text-current">
+            <p ref={line2} className="ml-[8%] mt-3 font-roboto text-[clamp(2.8rem,10vw,10rem)] font-semibold tracking-[-0.08em] text-current">
               decoration.
             </p>
-            <p ref={line3} className="ml-[3%] mt-5 font-playfair text-[clamp(2.7rem,8.4vw,8.5rem)] tracking-[-0.06em] text-current/80">
+            <p ref={line3} className="ml-[3%] mt-5 font-playfair text-[clamp(2.4rem,8.4vw,8.5rem)] tracking-[-0.06em] md:pb-8 text-current/80">
               It is communication.
             </p>
           </div>
