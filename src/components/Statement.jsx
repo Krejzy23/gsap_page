@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -6,20 +6,23 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const Statement = () => {
-  const bgRef = useRef();
   const sectionRef = useRef();
+  const bgRef = useRef();
   const overlayRef = useRef();
+  const axisRef = useRef();
+  const glowRef = useRef();
   const line1 = useRef();
   const line2 = useRef();
   const line3 = useRef();
+  const signatureRef = useRef();
 
   useGSAP(
     () => {
-      gsap.set(bgRef.current, {
-        backgroundColor: "#e7e5e4", // stone-200
-      });
+      gsap.set(bgRef.current, { backgroundColor: "#e7e5e4" });
+      gsap.set(axisRef.current, { scaleX: 0, transformOrigin: "left center" });
+      gsap.set(glowRef.current, { autoAlpha: 0, scale: 0.75 });
 
-      const tl = gsap.timeline({
+      const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
@@ -30,74 +33,60 @@ const Statement = () => {
         },
       });
 
-      tl.to(bgRef.current, { backgroundColor: "#d6d3d1" })
-        .to(bgRef.current, { backgroundColor: "#a8a29e" })
-        .to(bgRef.current, { backgroundColor: "#1c1c1c" })
-        .to(bgRef.current, { backgroundColor: "#000000" });
-
-      tl.to(sectionRef.current, { color: "#111" }, 0).to(
-        sectionRef.current,
-        { color: "#f5f5f5" },
-        0.6
-      );
-
-      tl.to(line1.current, { y: "-15vh" }, 0)
-        .to(line2.current, { y: "8vh" }, 0)
-        .to(line3.current, { y: "18vh" }, 0);
-
-      tl.to(overlayRef.current, { filter: "blur(0px)" }, 0)
-        .to(overlayRef.current, { filter: "blur(5px)" }, 0.5)
-        .to(overlayRef.current, { filter: "blur(0px)" }, 1);
+      timeline
+        .to(bgRef.current, { backgroundColor: "#d6d3d1", duration: 0.4 })
+        .to(bgRef.current, { backgroundColor: "#1a1a1a", duration: 0.55 })
+        .to(bgRef.current, { backgroundColor: "#000000", duration: 0.55 })
+        .to(sectionRef.current, { color: "#f5f5f5", duration: 0.7 }, 0.7)
+        .to(axisRef.current, { scaleX: 1, duration: 0.75, ease: "power2.inOut" }, 0.18)
+        .to(line1.current, { xPercent: -8, y: "-13vh", duration: 1.1 }, 0)
+        .to(line2.current, { xPercent: 7, y: "2vh", duration: 1.1 }, 0.1)
+        .to(line3.current, { xPercent: -4, y: "15vh", duration: 1.1 }, 0.18)
+        .to(signatureRef.current, { autoAlpha: 0.95, duration: 0.5 }, 1.1)
+        .to(glowRef.current, { autoAlpha: 1, scale: 1, duration: 0.65, ease: "power2.out" }, 1.15)
+        .to(overlayRef.current, { filter: "blur(5px)", duration: 0.55 }, 0.45)
+        .to(overlayRef.current, { filter: "blur(0px)", duration: 0.45 }, 1.1);
     },
     { scope: sectionRef }
   );
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative flex justify-center items-center min-h-screen w-full px-20 md:px-36 overflow-hidden z-10"
-    >
-      {/* animated background */}
-      <div
-        ref={bgRef}
-        className="absolute inset-0 z-0 will-change-[background-color]"
-      />
-      <div
-        ref={overlayRef}
-        className="pointer-events-none absolute inset-0 z-1 opacity-30 mix-blend-overlay will-change-[filter]"
-      >
-        <svg className="w-full h-full scale-[1.4]">
-          <filter id="noiseFilter">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.4"
-              numOctaves="4"
-            />
+    <section ref={sectionRef} className="relative z-10 flex min-h-screen w-full items-center overflow-hidden bg-black px-6 text-[#111] md:px-12 lg:px-24">
+      <div ref={bgRef} className="absolute inset-0 z-0 will-change-[background-color]" />
+      <div ref={glowRef} className="pointer-events-none absolute left-1/2 top-1/2 z-[1] h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FC2207]/25 blur-[150px] will-change-[opacity,transform]" />
+      <div ref={overlayRef} className="pointer-events-none absolute inset-0 z-[2] opacity-25 mix-blend-overlay will-change-[filter]">
+        <svg className="h-full w-full scale-[1.4]" aria-hidden="true">
+          <filter id="statement-noise-filter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="4" />
           </filter>
-          <rect width="100%" height="100%" filter="url(#noiseFilter)" />
+          <rect width="100%" height="100%" filter="url(#statement-noise-filter)" />
         </svg>
       </div>
 
-      <div className="p-10">
-        <div className="font-playfair uppercase">
-          <h4
-            ref={line1}
-            className="text-xl lg:text-5xl tracking-widest opacity-70"
-          >
-            "Design is not decoration.
-          </h4>
-          <h3
-            ref={line2}
-            className="text-2xl lg:text-6xl tracking-wider opacity-80"
-          >
-            It is communication.
-          </h3>
-          <h2
-            ref={line3}
-            className="text-3xl lg:text-7xl tracking-tighter opacity-90"
-          >
-            Everything is intentional."
-          </h2>
+      <div className="relative z-10 mx-auto w-full max-w-7xl">
+        <div className="flex items-center justify-between border-b border-current/20 pb-5 font-roboto text-[0.65rem] uppercase tracking-[0.25em] text-current/55 md:text-xs">
+          <span>// 01 — Manifest</span>
+          <span>Scroll to decode</span>
+        </div>
+
+        <div className="relative py-14 md:py-20">
+          <div ref={axisRef} className="absolute left-0 top-1/2 h-px w-full bg-[#FC2207]" />
+          <div className="relative uppercase leading-[0.8]">
+            <p ref={line1} className="font-playfair text-[clamp(2.5rem,7vw,7rem)] tracking-[-0.055em] text-current/70">
+              Design is not
+            </p>
+            <p ref={line2} className="ml-[8%] mt-3 font-roboto text-[clamp(3rem,10vw,10rem)] font-semibold tracking-[-0.08em] text-current">
+              decoration.
+            </p>
+            <p ref={line3} className="ml-[3%] mt-5 font-playfair text-[clamp(2.7rem,8.4vw,8.5rem)] tracking-[-0.06em] text-current/80">
+              It is communication.
+            </p>
+          </div>
+        </div>
+
+        <div ref={signatureRef} className="flex items-center justify-between border-t border-current/20 pt-20 font-roboto text-[0.65rem] uppercase tracking-[0.23em] text-current/55 opacity-0 md:text-xs">
+          <span>Everything is intentional.</span>
+          <span className="text-[#FC2207]">AK / Portfolio</span>
         </div>
       </div>
     </section>

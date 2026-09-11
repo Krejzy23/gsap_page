@@ -77,9 +77,6 @@ const Focus = () => {
           </aside>
         </div>
 
-        <blockquote className="border-t border-white/15 pt-6 font-playfair text-2xl leading-tight text-white/75 md:text-4xl">
-          “Design is not decoration. <span className="text-white">It is communication.</span>”
-        </blockquote>
       </div>
     </section>
   );
