@@ -4,7 +4,7 @@ export const slidesData = [
     type: "web",
     title: "Steakhouse Restaurant",
     subTitle:"A modern website for a family restaurant with an emphasis on clarity and a simple user experience, complemented by eye-catching animations.",
-    img: "/pictures/menu.webp",
+    img: "/pictures/steakMain.webp",
     align: "left",
     theme: "dark",
     live: "https://steakhouse-gold.vercel.app/",
@@ -105,16 +105,42 @@ export const mobileProjects = [
 ];
 
 export const items = [
-  { text: "FONTS", style: "font-playfair tracking-widest text-neutral-500" },
   {
-    text: "COLORS",
-    style: "font-roboto italic tracking-tight text-neutral-500",
+    text: "Typography",
+    number: "01",
+    description: "Type gives a page its voice. I use it to establish hierarchy, rhythm and personality before adding decoration.",
+    style: "font-playfair tracking-wide",
   },
-  { text: "LAYOUTS", style: "font-cormorant italic text-neutral-500" },
-  { text: "ANIMATIONS", style: "font-extrabold text-stone-500" },
-  { text: "FUNCTIONS", style: "font-thin tracking-widest text-neutral-400" },
-  { text: "TRENDS", style: "font-medium text-neutral-500" },
-  { text: "FEELING", style: "font-bold text-neutral-100" },
+  {
+    text: "Motion",
+    number: "02",
+    description: "Animation should guide attention, create momentum and make every interaction feel intentional.",
+    style: "font-roboto italic tracking-tight",
+  },
+  {
+    text: "Interaction",
+    number: "03",
+    description: "Small responses to touch, cursor and scroll turn a static layout into an experience people can feel.",
+    style: "font-cormorant italic",
+  },
+  {
+    text: "Visual systems",
+    number: "04",
+    description: "Color, spacing and components work best as one system — consistent enough to be clear, flexible enough to stay expressive.",
+    style: "font-roboto font-bold tracking-tight",
+  },
+  {
+    text: "Performance",
+    number: "05",
+    description: "The most beautiful interaction still has to load quickly, react instantly and work on every screen.",
+    style: "font-roboto font-light tracking-wide",
+  },
+  {
+    text: "Feeling",
+    number: "06",
+    description: "The final layer is emotional: a clear interface with a distinct atmosphere that makes the work memorable.",
+    style: "font-roboto font-bold tracking-wide",
+  },
 ];
 
 export const posts = [
