@@ -1,43 +1,46 @@
-import React from "react";
 import { Link } from "react-router-dom";
 
 const FinalCTA = () => {
   return (
-    <section className="relative min-h-[80vh] bg-black flex items-center justify-center overflow-hidden">
-      {/* subtle background glow */}
-      <div className="pointer-events-none absolute inset-0">
-        <div
-          className="absolute top-[70%] left-1/2 w-150 h-150
-          -translate-x-1/2 -translate-y-1/2
-          bg-[#FC2207]/10 blur-[180px]"
-        />
-      </div>
+    <section className="relative isolate overflow-hidden bg-[#050507] text-white">
+      <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:44px_44px]" />
+      <div className="pointer-events-none absolute right-[14%] top-0 h-full w-px bg-white/10" />
+      <div className="pointer-events-none absolute right-[14%] top-[24%] h-2.5 w-2.5 -translate-x-[45%] rounded-full bg-[#FC2207] shadow-[0_0_45px_12px_rgba(252,34,7,0.55)]" />
 
-      {/* content */}
-      <div className="relative z-10 flex flex-col items-center text-center px-6">
-        <p className="text-xs tracking-[0.35em] uppercase text-white/40 mb-6">
-          Final step
-        </p>
+      <div className="relative mx-auto grid min-h-[80vh] max-w-7xl content-center gap-14 px-6 py-24 md:px-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(19rem,0.55fr)] lg:gap-20">
+        <div>
+          <div className="flex items-center gap-3 text-xs uppercase tracking-[0.24em] text-white/45">
+            <span className="h-px w-8 bg-[#FC2207]" />
+            Available for selected projects
+          </div>
 
-        <h2 className="font-playfair text-[clamp(3.5rem,6vw,4.5rem)] leading-tight text-white mb-6">
-          Let’s work together.
-        </h2>
+          <h2 className="mt-10 font-roboto text-[clamp(3.8rem,9vw,9.5rem)] font-semibold uppercase leading-[0.76] tracking-[-0.08em]">
+            Let’s make
+            <span className="block font-playfair font-normal tracking-[-0.065em] text-white/70">something</span>
+            <span className="block text-[#FC2207]">move.</span>
+          </h2>
+        </div>
 
-        <p className="max-w-md text-white/60 text-sm md:text-base mb-14">
-          Have a project, idea or collaboration in mind? I’m always open to
-          meaningful conversations.
-        </p>
+        <div className="flex flex-col justify-end border-l border-white/15 pl-6 md:pl-8 lg:pb-3">
+          <p className="font-playfair text-2xl leading-tight text-white md:text-3xl">
+            Have a project, a product idea or a collaboration in mind?
+          </p>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/50 md:text-base">
+            I am open to freelance work, focused collaborations and long-term digital projects.
+          </p>
 
-        <Link
-          to="/contact"
-          className="relative inline-flex items-center justify-center px-12 py-4 bg-black/60 hover:bg-[#FC2207]/80 font-roboto font-semibold uppercase tracking-widest text-sm md:text-base text-white/80 hover:text-black transition-colors duration-300 before:content-[''] before:absolute before:-top-2 before:-left-2 before:w-[10%] before:h-[25%] before:border-l before:border-t before:border-[#FC2207]/80 before:transition-all before:duration-300 
-          
-          after:content-[''] after:absolute after:-bottom-2 after:-right-2 after:w-[10%] after:h-[25%] after:border-r after:border-b after:border-[#FC2207]/80 after:transition-all after:duration-300
-          
-          hover:before:w-[109%] hover:before:h-[129%] hover:after:w-[109%] hover:after:h-[129%]"
-        >
-          Contact
-        </Link>
+          <Link
+            to="/contact"
+            className="group mt-12 flex items-center justify-between border-y border-white/20 py-5 font-roboto text-xs font-semibold uppercase tracking-[0.2em] transition-colors hover:border-[#FC2207] hover:text-[#FC2207] md:text-sm"
+          >
+            Start a conversation
+            <span className="text-2xl leading-none transition-transform duration-300 group-hover:translate-x-2">→</span>
+          </Link>
+
+          <p className="mt-5 text-[0.65rem] uppercase tracking-[0.2em] text-white/35">
+            // Contact — response within 48h
+          </p>
+        </div>
       </div>
     </section>
   );
