@@ -1,17 +1,15 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import PostCard from "./PostCard";
 import { posts } from "../constants/index";
-import { useNavigate } from "react-router-dom";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
 export default function Review() {
   const titleRef = useRef();
-  const navigate = useNavigate();
 
   useGSAP(() => {
     if (!titleRef.current) return;
@@ -46,62 +44,37 @@ export default function Review() {
   return (
     <main className="bg-gray-300 h-full w-full">
       <div className="grid gap-5 p-2 grid-cols-2 xl:auto-rows-fr lg:grid-cols-4 max-w-9xl mx-auto py-10">
-        {/* Velká karta */}
-        <div className="bg-gray-200 p-5 shadow-lg md:col-span-2 lg:row-span-3 flex flex-col relative aspect-video transition duration-300 hover:bg-black hover:text-white saturate-0 hover:saturate-100">
-          {/* Rohy */}
-          <div className="pointer-events-none absolute -top-1 -left-1 h-5 w-5 border-l border-t border-[#FC2207]" />
-          <div className="pointer-events-none absolute -top-1 -right-1 h-5 w-5 border-r border-t border-[#FC2207]" />
-          <div className="pointer-events-none absolute -bottom-1 -left-1 h-5 w-5 border-l border-b border-[#FC2207]" />
-          <div className="pointer-events-none absolute -bottom-1 -right-1 h-5 w-5 border-r border-b border-[#FC2207]" />
+        {/* FEATURED CARD */}
+        <article className="group relative col-span-2 flex min-h-72 flex-col overflow-hidden bg-black p-5 text-white shadow-lg transition duration-500 hover:shadow-2xl lg:row-span-2">
+          <div className="pointer-events-none absolute left-0 top-0 h-px w-0 bg-[#FC2207] transition-all duration-500 group-hover:w-full" />
+          <div className="flex items-start justify-between gap-4 font-roboto text-[0.6rem] uppercase tracking-[0.18em] text-white/50 md:text-xs">
+            <span>01 / Latest feature</span>
+            <span className="text-lg leading-none text-[#FC2207] transition-transform duration-300 group-hover:translate-x-1">↗</span>
+          </div>
 
-          <span className="text-xs md:text-sm">#LATEST</span>
-
-          {/* 🔥 ANIMOVANÉ H2 */}
-          <h2
-            ref={titleRef}
-            className="text-xl md:text-5xl font-roboto font-bold leading-tight uppercase"
-          >
-            photo studio
-          </h2>
-          <div className="flex">
-            <p className="hidden mt-5 md:flex text-xs md:text-sm">
-              The photography studio's website stands out with its minimalist
-              design, careful attention to detail, and creative animations.
-              Videos and subtle, natural effects create an unforgettable visual
-              experience.
+          <div className="relative z-10 mt-6 max-w-[62%] md:mt-8">
+            <h2 ref={titleRef} className="font-roboto text-2xl font-bold uppercase leading-[0.82] tracking-[-0.05em] md:text-5xl">
+              Photo studio
+            </h2>
+            <p className="mt-4 hidden text-xs leading-relaxed text-white/70 md:block md:text-sm">
+              A minimalist photography studio website shaped by subtle motion, careful detail and a quiet visual rhythm.
             </p>
-
-            <img
-              src="/pictures/photo.webp"
-              alt="photo picture"
-              className="md:w-96 md:h-96"
-            />
           </div>
-            <div className="flex justify-end">
-              <div className="flex justify-between items-center mt-1">
-                <div className="flex justify-end gap-4 ">
-                  <span className="text-xs md:text-sm">React</span>
-                  <span className="text-xs md:text-sm">Tailwind</span>
-                  <span className="text-xs md:text-sm">GSAP</span>
-                </div>
-              </div>
+
+          <div className="pointer-events-none absolute bottom-0 right-0 h-[78%] w-[52%] overflow-hidden bg-black/10">
+            <img src="/pictures/photo.webp" alt="" className="h-full w-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
+            <div className="absolute inset-0 bg-linear-to-l from-transparent to-black/85" />
+          </div>
+
+          <div className="relative z-10 mt-auto flex items-end justify-between gap-4 border-t border-white/15 pt-4">
+            <div className="flex flex-wrap gap-x-3 gap-y-1 font-roboto text-[0.6rem] uppercase tracking-[0.14em] text-white/55 md:text-xs">
+              <span>React</span><span>Tailwind</span><span>GSAP</span>
             </div>
-
-            <button className="flex justify-center border border-[#FC2207] px-2 py-1 md:px-6 md:py-3 uppercase tracking-widest text-xs hover:bg-[#FC2207] hover:text-black transition cursor-pointer max-w-44 mt-2">
-              <a
-                target="_blank"
-                href={"https://photo-sand.vercel.app/"}
-                className="flex flex-row gap-1 items-center"
-              >
-                <img
-                  src="/icons/link.svg"
-                  alt="link"
-                  className="w-3 h-3 md:w-4 md:h-4"
-                />
-                LIVE SITE LINK
-              </a>
-            </button>
+            <a target="_blank" rel="noopener noreferrer" href="https://photo-sand.vercel.app/" className="border-b border-[#FC2207] pb-1 font-roboto text-[0.6rem] uppercase tracking-[0.16em] transition hover:text-[#FC2207] md:text-xs">
+              Live site ↗
+            </a>
           </div>
+        </article>
 
         {/* Malé karty */}
         {posts.map((post) => (
@@ -116,7 +89,7 @@ export default function Review() {
               image={post.image}
               tags={post.tags}
               slug={post.slug}
-              navigate={navigate}
+              index={post.id - 1}
             />
           </div>
         ))}

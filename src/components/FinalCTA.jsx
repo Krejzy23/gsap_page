@@ -31,14 +31,14 @@ const FinalCTA = () => {
 
           <Link
             to="/contact"
-            className="group mt-12 flex items-center justify-between border-y border-white/20 py-5 font-roboto text-xs font-semibold uppercase tracking-[0.2em] transition-colors hover:border-[#FC2207] hover:text-[#FC2207] md:text-sm"
+            className="group mt-12 flex items-center justify-between border-y border-white/20 py-5 px-5 font-roboto text-xs font-semibold uppercase tracking-[0.3em] transition-colors hover:border-[#FC2207] hover:text-[#FC2207] md:text-sm"
           >
             Start a conversation
             <span className="text-2xl leading-none transition-transform duration-300 group-hover:translate-x-2">→</span>
           </Link>
 
           <p className="mt-5 text-[0.65rem] uppercase tracking-[0.2em] text-white/35">
-            // Contact — response within 48h
+            // Contact — response within 24h
           </p>
         </div>
       </div>

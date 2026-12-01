@@ -53,8 +53,8 @@ const Statement = () => {
   return (
     <section ref={sectionRef} className="relative z-10 flex min-h-screen w-full items-center overflow-hidden bg-black px-6 text-[#111] md:px-12 lg:px-24">
       <div ref={bgRef} className="absolute inset-0 z-0 will-change-[background-color]" />
-      <div ref={glowRef} className="pointer-events-none absolute left-1/2 top-1/2 z-[1] h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FC2207]/25 blur-[150px] will-change-[opacity,transform]" />
-      <div ref={overlayRef} className="pointer-events-none absolute inset-0 z-[2] opacity-25 mix-blend-overlay will-change-[filter]">
+      <div ref={glowRef} className="pointer-events-none absolute left-1/2 top-1/2 z-1 h-136 w-136 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FC2207]/25 blur-[150px] will-change-[opacity,transform]" />
+      <div ref={overlayRef} className="pointer-events-none absolute inset-0 z-2 opacity-25 mix-blend-overlay will-change-[filter]">
         <svg className="h-full w-full scale-[1.4]" aria-hidden="true">
           <filter id="statement-noise-filter">
             <feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="4" />

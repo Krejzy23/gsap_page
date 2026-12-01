@@ -1,10 +1,11 @@
 import { useRef, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 
 gsap.registerPlugin(ScrambleTextPlugin);
 
-export default function PostCard({ title, image, tags, slug, navigate}) {
+export default function PostCard({ title, image, tags, slug, index }) {
   const cardRef = useRef(null);
   const titleRef = useRef(null);
 
@@ -51,42 +52,42 @@ export default function PostCard({ title, image, tags, slug, navigate}) {
   }, [title]);
 
   return (
-    <div
+    <Link
+      to={`/projects/${slug}`}
       ref={cardRef}
-      className="bg-gray-200 p-3 shadow-lg flex flex-col gap-1 hover:shadow-2xl
-        transition duration-300 hover:bg-black
-        h-full hover:text-white saturate-0 hover:saturate-100"
+      className="group relative flex h-full min-h-60 flex-col overflow-hidden bg-gray-200 p-3 text-black shadow-lg transition duration-500 hover:bg-black hover:text-white hover:shadow-2xl"
     >
-      <div className="flex flex-wrap gap-1 justify-end">
+      <div className="pointer-events-none absolute left-0 top-0 h-px w-0 bg-[#FC2207] transition-all duration-500 group-hover:w-full" />
+      <div className="flex items-start justify-between gap-3">
+        <span className="font-roboto text-[0.6rem] uppercase tracking-[0.18em] text-black/45 transition-colors duration-300 group-hover:text-white/40">
+          0{index + 1} / Project
+        </span>
+        <span className="font-roboto text-lg leading-none text-[#FC2207] transition-transform duration-300 group-hover:translate-x-1">↗</span>
+      </div>
+
+      <div className="mt-5 flex flex-wrap gap-x-3 gap-y-1 font-roboto text-[0.6rem] uppercase tracking-[0.12em] text-black/50 transition-colors duration-300 group-hover:text-white/45">
         {tags?.map((tag, i) => (
-          <span key={i} className="text-[0.5rem] md:text-sm px-1">
+          <span key={i}>
             {tag}
           </span>
         ))}
       </div>
 
-      <div className="flex flex-row justify-between items-center">
+      <div className="mt-4">
         <h2
           ref={titleRef}
-          className="text-lg md:text-2xl font-roboto font-bold leading-tight uppercase mb-2"
+          className="max-w-[13rem] font-roboto text-lg font-bold uppercase leading-[0.9] tracking-[-0.04em] md:text-2xl"
         >
           {title}
         </h2>
-
-
-        <button
-          onClick={() => navigate(`/projects/${slug}`)}
-          className="border border-[#FC2207] px-2 py-1 md:px-4 md:py-2 uppercase tracking-widest text-[0.5rem] md:text-xs hover:bg-[#FC2207] hover:text-black transition cursor-pointer"
-        >
-          LINK
-        </button>
       </div>
 
-      <div className="aspect-video w-full max-w-sm">
-        <div className="flex justify-end">
-          <img src={image} className="w-48 h-48 object-cover" alt={title} />
+      <div className="mt-auto flex items-end justify-between gap-3 pt-5">
+        <span className="border-b border-[#FC2207] pb-1 font-roboto text-[0.6rem] uppercase tracking-[0.16em]">View project</span>
+        <div className="h-24 w-26 overflow-hidden bg-black/10 md:h-28 md:w-32">
+          <img src={image} className="h-full w-full object-cover grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0" alt="" />
         </div>
       </div>
-    </div>
+    </Link>
   );
 }

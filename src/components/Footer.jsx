@@ -73,6 +73,7 @@ const Footer = () => {
                   </a>
                 ))}
               </div>
+                        <img src="/pictures/panorama.png" alt="Stylizované panorama Prahy" className="block h-auto w-full opacity-50" />
             </div>
           </div>
 
