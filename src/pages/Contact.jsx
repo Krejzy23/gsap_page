@@ -11,7 +11,7 @@ const Contact = () => {
 
       <section className="relative mx-auto flex min-h-[calc(100vh-5rem)] max-w-7xl flex-col px-6 py-10 md:px-10 md:py-14">
         <header>
-          <div className="flex items-center justify-between font-roboto text-[0.65rem] uppercase tracking-[0.24em] text-white/45 md:text-xs">
+          <div className="flex items-center justify-between font-roboto border-b border-white/15 py-5 text-[0.65rem] uppercase tracking-[0.24em] text-white/45 md:text-xs">
             <span>// Contact channel</span>
             <span className="hidden sm:inline">Prague / Remote</span>
             <span className="text-[#FC2207]">Open for projects</span>

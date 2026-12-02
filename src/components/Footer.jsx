@@ -73,7 +73,13 @@ const Footer = () => {
                   </a>
                 ))}
               </div>
-                        <img src="/pictures/panorama.png" alt="Stylizované panorama Prahy" className="block h-auto w-full opacity-50" />
+              <div className="hidden md:flex flex-row ">
+                <img
+                  src="/pictures/panorama.png"
+                  alt="Stylizované panorama Prahy"
+                  className="block h-auto w-full opacity-30"
+                />
+              </div>
             </div>
           </div>
 

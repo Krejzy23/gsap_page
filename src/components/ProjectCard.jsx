@@ -9,8 +9,12 @@ export default function ProjectCard({ project, index }) {
   const isMobile = project.type === "mobile";
 
   return (
-    <article className={`group relative overflow-hidden border border-white/15 bg-white/[0.03] transition duration-500 hover:border-[#FC2207] ${isMobile ? "md:translate-y-10" : ""}`}>
-      <div className={`overflow-hidden bg-neutral-900 ${isMobile ? "aspect-[5/4]" : "aspect-[16/10]"}`}>
+    <article
+      className={`group relative overflow-hidden border border-white/15 bg-white/3 transition duration-500 hover:border-[#FC2207] ${isMobile ? "md:translate-y-10" : ""}`}
+    >
+      <div
+        className={`overflow-hidden bg-neutral-900 ${isMobile ? "aspect-5/4" : "aspect-16/10"}`}
+      >
         <img
           src={project.img}
           alt=""
@@ -21,13 +25,15 @@ export default function ProjectCard({ project, index }) {
       <div className="pointer-events-none absolute left-0 top-0 h-px w-0 bg-[#FC2207] transition-all duration-500 group-hover:w-full" />
 
       <div className="absolute left-5 top-5 flex items-center gap-3 text-xs uppercase tracking-[0.2em]">
-        <span className={`border px-3 py-1.5 ${isMobile ? "border-[#FC2207]/60 bg-[#FC2207]/10 text-[#ff755f]" : "border-white/30 bg-black/50 text-white/80"}`}>
+        <span
+          className={`border px-3 py-1.5 ${isMobile ? "border-[#FC2207]/60 bg-[#FC2207]/10 text-[#ff755f]" : "border-white/30 bg-black/50 text-white/80"}`}
+        >
           {typeLabel[project.type]}
         </span>
         <span className="font-roboto text-white/45">0{index + 1}</span>
       </div>
 
-      <span className="pointer-events-none absolute right-4 top-2 font-roboto text-[4.5rem] font-semibold leading-none tracking-[-0.1em] text-white/[0.07] md:text-[6rem]">
+      <span className="pointer-events-none absolute right-4 top-2 font-roboto text-[4.5rem] font-semibold leading-none tracking-widest text-white/[0.07] md:text-[6rem]">
         0{index + 1}
       </span>
 

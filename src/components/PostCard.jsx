@@ -62,30 +62,40 @@ export default function PostCard({ title, image, tags, slug, index }) {
         <span className="font-roboto text-[0.6rem] uppercase tracking-[0.18em] text-black/45 transition-colors duration-300 group-hover:text-white/40">
           0{index + 1} / Project
         </span>
-        <span className="font-roboto text-lg leading-none text-[#FC2207] transition-transform duration-300 group-hover:translate-x-1">↗</span>
+        <span className="font-roboto text-lg leading-none text-[#FC2207] transition-transform duration-300 group-hover:translate-x-1">
+          <img
+            src="/icons/link.svg"
+            alt="link"
+            className="w-3 h-3 md:w-4 md:h-4"
+          />
+        </span>
       </div>
 
       <div className="mt-5 flex flex-wrap gap-x-3 gap-y-1 font-roboto text-[0.6rem] uppercase tracking-[0.12em] text-black/50 transition-colors duration-300 group-hover:text-white/45">
         {tags?.map((tag, i) => (
-          <span key={i}>
-            {tag}
-          </span>
+          <span key={i}>{tag}</span>
         ))}
       </div>
 
       <div className="mt-4">
         <h2
           ref={titleRef}
-          className="max-w-[13rem] font-roboto text-lg font-bold uppercase leading-[0.9] tracking-[-0.04em] md:text-2xl"
+          className="max-w-52 font-roboto text-lg font-bold uppercase leading-[0.9] tracking-[-0.04em] md:text-2xl"
         >
           {title}
         </h2>
       </div>
 
       <div className="mt-auto flex items-end justify-between gap-3 pt-5">
-        <span className="border-b border-[#FC2207] pb-1 font-roboto text-[0.6rem] uppercase tracking-[0.16em]">View project</span>
+        <span className="border-b border-[#FC2207] pb-1 font-roboto text-[0.3rem] md:text-[0.6rem] uppercase tracking-[0.16em]">
+          View project
+        </span>
         <div className="h-24 w-26 overflow-hidden bg-black/10 md:h-28 md:w-32">
-          <img src={image} className="h-full w-full object-cover grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0" alt="" />
+          <img
+            src={image}
+            className="h-full w-full object-cover grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0"
+            alt=""
+          />
         </div>
       </div>
     </Link>

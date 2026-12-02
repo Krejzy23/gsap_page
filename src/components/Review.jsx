@@ -49,7 +49,11 @@ export default function Review() {
           <div className="pointer-events-none absolute left-0 top-0 h-px w-0 bg-[#FC2207] transition-all duration-500 group-hover:w-full" />
           <div className="flex items-start justify-between gap-4 font-roboto text-[0.6rem] uppercase tracking-[0.18em] text-white/50 md:text-xs">
             <span>01 / Latest feature</span>
-            <span className="text-lg leading-none text-[#FC2207] transition-transform duration-300 group-hover:translate-x-1">↗</span>
+            <span className="text-lg leading-none text-[#FC2207] transition-transform duration-300 group-hover:translate-x-1">          <img
+            src="/icons/link.svg"
+            alt="link"
+            className="w-4 h-4 md:w-5 md:h-5"
+          /></span>
           </div>
 
           <div className="relative z-10 mt-6 max-w-[62%] md:mt-8">
@@ -71,7 +75,7 @@ export default function Review() {
               <span>React</span><span>Tailwind</span><span>GSAP</span>
             </div>
             <a target="_blank" rel="noopener noreferrer" href="https://photo-sand.vercel.app/" className="border-b border-[#FC2207] pb-1 font-roboto text-[0.6rem] uppercase tracking-[0.16em] transition hover:text-[#FC2207] md:text-xs">
-              Live site ↗
+              Live site →
             </a>
           </div>
         </article>
