@@ -43,7 +43,7 @@ export default function Review() {
 
   return (
     <div className="bg-gray-300 h-full w-full">
-      <div className="px-4 pt-12 md:px-8">
+      <div className="px-4 pt-6 md:px-8 md:pt-12">
         <p className="font-roboto text-xs uppercase tracking-[0.2em] text-black/50">
           // Selected work
         </p>
@@ -51,9 +51,9 @@ export default function Review() {
           Web apps<span className="text-[#FC2207]">.</span>
         </h2>
       </div>
-      <div className="grid gap-5 p-2 grid-cols-2 xl:auto-rows-fr lg:grid-cols-4 max-w-9xl mx-auto py-10">
+      <div className="grid gap-3 p-2 grid-cols-2 xl:auto-rows-fr lg:grid-cols-4 max-w-9xl mx-auto py-4 md:gap-5 md:py-10">
         {/* FEATURED CARD */}
-        <article className="group relative col-span-2 flex min-h-72 flex-col overflow-hidden bg-black p-5 text-white shadow-lg transition duration-500 hover:shadow-2xl lg:row-span-2">
+        <article className="group relative col-span-2 flex min-h-40 flex-col overflow-hidden bg-black p-5 text-white shadow-lg transition duration-500 hover:shadow-2xl md:min-h-72 lg:row-span-2">
           <div className="pointer-events-none absolute left-0 top-0 h-px w-0 bg-[#FC2207] transition-all duration-500 group-hover:w-full" />
           <div className="flex items-start justify-between gap-4 font-roboto text-[0.6rem] uppercase tracking-[0.18em] text-white/50 md:text-xs">
             <span>01 / Latest feature</span>
@@ -90,7 +90,12 @@ export default function Review() {
           </div>
 
           <div className="relative z-10 mt-auto flex items-end justify-between gap-4 border-t border-white/15 pt-4">
-            <div className="flex flex-wrap gap-x-3 gap-y-1 font-roboto text-[0.6rem] uppercase tracking-[0.14em] text-white/55 md:text-xs">
+            <div className="flex gap-2 md:hidden">
+              {[["react.svg", "React"], ["tailwind.svg", "Tailwind"], ["gsap.svg", "GSAP"]].map(([icon, label]) => (
+                <img key={icon} src={`/icons/${icon}`} alt={label} className="h-4 w-4 grayscale transition duration-300 group-hover:grayscale-0 group-focus-within:grayscale-0" />
+              ))}
+            </div>
+            <div className="hidden flex-wrap gap-x-3 gap-y-1 font-roboto text-[0.6rem] uppercase tracking-[0.14em] text-white/55 md:flex md:text-xs">
               <span>React</span>
               <span>Tailwind</span>
               <span>GSAP</span>
@@ -120,6 +125,7 @@ export default function Review() {
               tags={post.tags}
               slug={post.slug}
               index={post.id - 1}
+              mobileIcons={post.tags.map((tag) => ({ React: "react.svg", Tailwind: "tailwind.svg", GSAP: "gsap.svg", RestAPIs: "api.svg", Firebase: "firebase.svg", Next: "next.svg", Clerk: "clerk.svg", MongoDB: "mongodb.svg", HTML5: "html.svg", CSS3: "css.svg", jQuery: "jquery.svg" }[tag])).filter(Boolean)}
             />
           </div>
         ))}

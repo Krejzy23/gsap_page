@@ -2,6 +2,17 @@ import { Link } from "react-router-dom";
 import { mobileProjects } from "../constants";
 import PostCard from "./PostCard";
 
+const technologyNames = {
+  "react.svg": "React Native",
+  "expo.svg": "Expo",
+  "typescripts.svg": "TypeScript",
+  "firebase.svg": "Firebase",
+  "tailwind.svg": "Tailwind",
+  "api.svg": "API",
+};
+
+const getTechnologyName = (icon) => technologyNames[icon] ?? icon.replace(/\.svg$/i, "");
+
 export default function MobileReview() {
   const [featured, ...otherProjects] = mobileProjects
     .filter((project) => project.isReady)
@@ -9,8 +20,8 @@ export default function MobileReview() {
   if (!featured) return null;
 
   return (
-    <div className="w-full bg-gray-300 pb-10">
-      <div className="flex flex-wrap items-end justify-between gap-4 px-4 pt-12 md:px-8">
+    <div className="w-full bg-gray-300 md:pb-10">
+      <div className="flex flex-wrap items-end justify-between gap-4 px-4 pt-6 md:px-8 md:pt-12">
         <div>
           <p className="font-roboto text-xs uppercase tracking-[0.2em] text-black/50">
             // Selected work
@@ -27,8 +38,8 @@ export default function MobileReview() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-2 gap-5 p-2 py-10 lg:grid-cols-4 xl:auto-rows-fr">
-        <article className="group relative col-span-2 flex min-h-72 flex-col overflow-hidden bg-black p-5 text-white shadow-lg transition duration-500 hover:shadow-2xl lg:row-span-2">
+      <div className="grid grid-cols-2 gap-3 p-2 py-4 md:gap-5 md:py-10 lg:grid-cols-4 xl:auto-rows-fr">
+        <article className="group relative col-span-2 flex min-h-40 flex-col overflow-hidden bg-black p-5 text-white shadow-lg transition duration-500 hover:shadow-2xl md:min-h-72 lg:row-span-2">
           <div className="pointer-events-none absolute left-0 top-0 h-px w-0 bg-[#FC2207] transition-all duration-500 group-hover:w-full" />
           <div className="flex items-start justify-between gap-4 font-roboto text-[0.6rem] uppercase tracking-[0.18em] text-white/50 md:text-xs">
             <span>01 / Featured mobile app</span>
@@ -58,9 +69,13 @@ export default function MobileReview() {
             <div className="absolute inset-0 bg-linear-to-l from-transparent to-black/85" />
           </div>
           <div className="relative z-10 mt-auto flex items-end justify-between gap-4 border-t border-white/15 pt-4">
-            <div className="flex flex-wrap gap-3 font-roboto text-[0.6rem] uppercase tracking-[0.14em] text-white/55 md:text-xs">
-              <span>React Native</span>
-              <span>Expo</span>
+            <div className="flex flex-wrap gap-2 md:hidden">
+              {featured.tech.map((icon) => (
+                <img key={icon} src={`/icons/${icon}`} alt={getTechnologyName(icon)} className="h-4 w-4 grayscale transition duration-300 group-hover:grayscale-0 group-focus-within:grayscale-0" />
+              ))}
+            </div>
+            <div className="hidden flex-wrap gap-3 font-roboto text-[0.6rem] uppercase tracking-[0.14em] text-white/55 md:flex md:text-xs">
+              {featured.tech.map((icon) => <span key={icon}>{getTechnologyName(icon)}</span>)}
             </div>
             <Link
               to={`/projects/${featured.slug}`}
@@ -80,14 +95,14 @@ export default function MobileReview() {
               title={project.title}
               image={project.img}
               tags={[
-                "React Native",
-                "Expo",
+                ...project.tech.map(getTechnologyName),
                 ...(project.languages?.length
                   ? [project.languages.join(" / ").toUpperCase()]
                   : []),
               ]}
               slug={project.slug}
               index={index + 1}
+              mobileIcons={project.tech}
             />
           </div>
         ))}

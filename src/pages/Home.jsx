@@ -25,7 +25,8 @@ const Home = () => {
       panels.forEach((panel) => {
         ScrollTrigger.create({
           trigger: panel,
-          start: "top top",
+          start: () => panel.offsetHeight > window.innerHeight ? "bottom bottom" : "top top",
+          invalidateOnRefresh: true,
           pin: true,
           pinSpacing: false,
         });
