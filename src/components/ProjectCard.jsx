@@ -24,12 +24,17 @@ export default function ProjectCard({ project, index }) {
       <div className="absolute inset-0 bg-linear-to-t from-black via-black/25 to-transparent" />
       <div className="pointer-events-none absolute left-0 top-0 h-px w-0 bg-[#FC2207] transition-all duration-500 group-hover:w-full" />
 
-      <div className="absolute left-5 top-5 flex items-center gap-3 text-xs uppercase tracking-[0.2em]">
+      <div className="absolute left-5 top-5 flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.2em]">
         <span
           className={`border px-3 py-1.5 ${isMobile ? "border-[#FC2207]/60 bg-[#FC2207]/10 text-[#ff755f]" : "border-white/30 bg-black/50 text-white/80"}`}
         >
           {typeLabel[project.type]}
         </span>
+        {project.languages?.length > 0 && (
+          <span aria-label={`Languages: ${project.languages.join(", ").toUpperCase()}`} className="border border-white/30 bg-black/70 px-3 py-1.5 text-white/85">
+            {project.languages.join(" / ").toUpperCase()}
+          </span>
+        )}
         <span className="font-roboto text-white/45">0{index + 1}</span>
       </div>
 

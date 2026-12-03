@@ -97,14 +97,23 @@ export default function ProjectDetail({ project, projects }) {
                 </span>
               ))}
             </div>
+            {project.languages?.length > 0 && (
+              <div className="mt-8">
+                <p className="text-xs uppercase tracking-[0.22em] text-white/45">Languages</p>
+                <p className="mt-3 font-roboto text-sm uppercase tracking-[0.12em] text-white/75">
+                  {project.languages.map((language) => ({ cs: "Czech", en: "English" }[language] ?? language.toUpperCase())).join(" / ")}
+                </p>
+              </div>
+            )}
           </div>
 
+          {(project.live || project.git) && (
           <div className="border-l border-white/15 pl-6 md:pl-8">
             <p className="text-xs uppercase tracking-[0.22em] text-white/45">
               Explore project
             </p>
             <div className="mt-4 border-y border-white/20">
-              <a
+              {project.live && <a
                 href={project.live}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -114,20 +123,21 @@ export default function ProjectDetail({ project, projects }) {
                 <span className="text-2xl lg:mr-6 leading-none transition-transform duration-300 group-hover:translate-x-2">
                   →
                 </span>
-              </a>
-              <a
+              </a>}
+              {project.git && <a
                 href={project.git}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between border-t border-white/15 py-4 font-roboto text-xs font-semibold uppercase tracking-[0.19em] text-white transition-colors hover:text-[#FC2207]"
+                className={`group flex items-center justify-between py-4 font-roboto text-xs font-semibold uppercase tracking-[0.19em] text-white transition-colors hover:text-[#FC2207] ${project.live ? "border-t border-white/15" : ""}`}
               >
                 Repository{" "}
                 <span className="text-2xl lg:mr-6 leading-none transition-transform duration-300 group-hover:translate-x-2">
                   →
                 </span>
-              </a>
+              </a>}
             </div>
           </div>
+          )}
         </div>
 
         {projects.length > 1 && (

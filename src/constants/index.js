@@ -51,12 +51,12 @@ export const slidesData = [
 
 export const projectTypes = [
   { id: "all", label: "All projects" },
-  { id: "web", label: "Web apps" },
   { id: "mobile", label: "Mobile apps" },
+  { id: "web", label: "Web apps" },
 ];
 
 // Complete each project, then set isReady to true to publish it in the portfolio.
-// `img` should point to one strong vertical app screenshot in public/pictures.
+
 export const mobileProjects = [
   {
     slug: "curro",
@@ -64,9 +64,10 @@ export const mobileProjects = [
     isReady: true,
     title: "Curro",
     subTitle: "CURRO combines distance, time, and pace tracking with clear statistics, weekly goals, and a community feed to keep you moving.",
+    languages: ["cs", "en"],
     img: "/pictures/cuuroMain.webp",
     live: "https://curro-eight.vercel.app/",
-    git: "https://curro-eight.vercel.app/",
+    git: "",
     tech: ["react.svg", "expo.svg", "typescripts.svg", "firebase.svg", "tailwind.svg"],
   },
   {
@@ -75,6 +76,7 @@ export const mobileProjects = [
     isReady: true,
     title: "Egg Tracker",
     subTitle: "Egg Laying Tracker is a simple and powerful app for tracking your chickens' egg production.",
+    languages: ["cs", "en"],
     img: "/pictures/eggMain.webp",
     live: "https://play.google.com/store/apps/details?id=com.aleskrejzl.eggtracker",
     git: "https://github.com/Krejzy23/Egg_tracker",
@@ -101,6 +103,42 @@ export const mobileProjects = [
     live: "https://play.google.com/store/apps/details?id=com.krejzy23.meteoapp",
     git: "https://github.com/Krejzy23/MeteoMind_App",
     tech: ["react.svg", "expo.svg", "typescripts.svg", "api.svg", "firebase.svg", "tailwind.svg"],
+  },
+  {
+    slug: "CarCare",
+    type: "mobile",
+    isReady: true,
+    title: "CarCare",
+    subTitle: "CarCare helps drivers track maintenance, fuel usage, mileage, reminders and real ownership costs across a private mobile garage.",
+    languages: ["cs", "en"],
+    img: "/pictures/carcareMain.webp",
+    live: "https://play.google.com/store/apps/details?id=com.aleskrejzl.vehiclehealth",
+    git: "https://car-care-simple-landing-page.vercel.app/",
+    tech: ["react.svg", "expo.svg", "typescripts.svg", "firebase.svg", "tailwind.svg"],
+  },
+  {
+    slug: "CookBook",
+    type: "mobile",
+    isReady: true,
+    title: "CookBook",
+    subTitle: "My Cookbook is a mobile app for organizing and sharing recipes, exploring dishes from other cooks, and turning ingredients into a smart shopping list that combines matching items.",
+    languages: ["cs", "en"],
+    img: "/pictures/cookbookMain.webp",
+    live: "",
+    git: "",
+    tech: ["react.svg", "expo.svg", "typescripts.svg", "firebase.svg", "tailwind.svg"],
+  },
+    {
+    slug: "Gardener",
+    type: "mobile",
+    isReady: true,
+    title: "Gardener",
+    subTitle: "Simple plant journal with a care plan, calendar, and local reminders.",
+    languages: ["cs", "en"],
+    img: "/pictures/gardenerMain.webp",
+    live: "https://gardener-landing-page.vercel.app/",
+    git: "https://github.com/Krejzy23/Gardener",
+    tech: ["react.svg", "expo.svg", "typescripts.svg", "firebase.svg", "tailwind.svg"],
   },
 ];
 

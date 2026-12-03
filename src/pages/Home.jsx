@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Hero from "../components/Hero";
 import Review from "../components/Review";
+import MobileReview from "../components/MobileReview";
 import Statement from "../components/Statement";
 import Focus from "../components/Focus";
 import FinalCTA from "../components/FinalCTA";
@@ -45,10 +46,15 @@ const Home = () => {
       </section>
 
       <section className="panel">
+        <MobileReview />
+      </section>
+
+      <section className="panel">
         <Focus />
       </section>
 
       <Statement />
+
       <FinalCTA />
     </main>
   );
