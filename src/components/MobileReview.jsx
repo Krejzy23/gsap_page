@@ -39,7 +39,7 @@ export default function MobileReview() {
       </div>
 
       <div className="grid grid-cols-2 gap-3 p-2 py-4 md:gap-5 md:py-10 lg:grid-cols-4 xl:auto-rows-fr">
-        <article className="group relative col-span-2 flex min-h-40 flex-col overflow-hidden bg-black p-5 text-white shadow-lg transition duration-500 hover:shadow-2xl md:min-h-72 lg:row-span-2">
+        <article className="group relative col-span-2 flex min-h-72 flex-col overflow-hidden bg-black p-5 text-white shadow-lg transition duration-500 hover:shadow-2xl lg:row-span-2">
           <div className="pointer-events-none absolute left-0 top-0 h-px w-0 bg-[#FC2207] transition-all duration-500 group-hover:w-full" />
           <div className="flex items-start justify-between gap-4 font-roboto text-[0.6rem] uppercase tracking-[0.18em] text-white/50 md:text-xs">
             <span>01 / Featured mobile app</span>
