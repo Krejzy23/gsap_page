@@ -184,7 +184,7 @@ const Hero = () => {
 
       <div className="mt-24 w-full px-6 md:mt-32 md:px-10 relative z-30">
         <p ref={labelRef} className="mb-5 font-roboto text-[0.65rem] uppercase tracking-[0.28em] text-white/55 md:text-xs">
-          <span className="text-[#FC2207]">//</span> Creative developer
+          <span className="ml-2 text-[#FC2207]">//</span> Creative developer
         </p>
         <h1
           ref={headingRef}
@@ -196,7 +196,7 @@ const Hero = () => {
         </h1>
 
         <div ref={revealRef} className="flex">
-          <div className="flex flex-col">
+          <div className="flex flex-col ml-4">
             <p
               ref={subRef}
               className="mt-6 max-w-xl text-sm md:text-lg lg:text-2xl font-roboto text-white/80 tracking-wide opacity-0"

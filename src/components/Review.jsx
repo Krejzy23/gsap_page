@@ -43,9 +43,9 @@ export default function Review() {
 
   return (
     <div className="bg-gray-300 h-full w-full">
-      <div className="px-4 pt-6 md:px-8 md:pt-12">
+      <div className="px-4 pt-6 md:px-8 md:pt-14">
         <p className="font-roboto text-xs uppercase tracking-[0.2em] text-black/50">
-          // Selected work
+          <span className="text-[#FC2207]">//</span> Selected work
         </p>
         <h2 className="mt-3 font-roboto text-4xl font-bold uppercase tracking-tight text-black md:text-6xl">
           Web apps<span className="text-[#FC2207]">.</span>
@@ -53,7 +53,7 @@ export default function Review() {
       </div>
       <div className="grid gap-3 p-2 grid-cols-2 xl:auto-rows-fr lg:grid-cols-4 max-w-9xl mx-auto py-4 md:gap-5 md:py-10">
         {/* FEATURED CARD */}
-        <article className="group relative col-span-2 flex flex-col overflow-hidden bg-black p-5 text-white shadow-lg transition duration-500 hover:shadow-2xl min-h-72 lg:row-span-2">
+        <article className="group relative col-span-2 flex flex-col overflow-hidden bg-black p-5 text-white shadow-lg transition duration-500 hover:shadow-2xl min-h-64 lg:row-span-2">
           <div className="pointer-events-none absolute left-0 top-0 h-px w-0 bg-[#FC2207] transition-all duration-500 group-hover:w-full" />
           <div className="flex items-start justify-between gap-4 font-roboto text-[0.6rem] uppercase tracking-[0.18em] text-white/50 md:text-xs">
             <span>01 / Latest feature</span>

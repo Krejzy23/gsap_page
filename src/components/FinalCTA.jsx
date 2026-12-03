@@ -2,12 +2,12 @@ import { Link } from "react-router-dom";
 
 const FinalCTA = () => {
   return (
-    <section className="relative isolate overflow-hidden bg-[#050507] text-white">
+    <section className="relative min-h-screen isolate overflow-hidden bg-[#050507] text-white">
       <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:44px_44px]" />
       <div className="pointer-events-none absolute right-[14%] top-0 h-full w-px bg-white/10" />
       <div className="pointer-events-none absolute right-[14%] top-[24%] h-2.5 w-2.5 -translate-x-[45%] rounded-full bg-[#FC2207] shadow-[0_0_45px_12px_rgba(252,34,7,0.55)]" />
 
-      <div className="relative mx-auto grid min-h-[80vh] max-w-7xl content-center gap-14 px-6 py-24 md:px-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(19rem,0.55fr)] lg:gap-20">
+      <div className="relative mx-auto grid pt-44 min-h-[80vh] max-w-7xl content-center gap-14 px-6 py-24 md:px-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(19rem,0.55fr)] lg:gap-20">
         <div>
           <div className="flex items-center gap-3 text-xs uppercase tracking-[0.24em] text-white/45">
             <span className="h-px w-8 bg-[#FC2207]" />

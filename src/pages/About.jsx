@@ -44,12 +44,12 @@ const About = () => {
         </div>
 
         <div className="mx-auto max-w-6xl px-6 pt-10 md:px-10">
-          <h1 className="max-w-5xl font-roboto text-[clamp(3rem,7.2vw,7.5rem)] font-semibold uppercase leading-[0.78] tracking-[-0.075em]">
+          <h1 className="max-w-5xl ml-1 font-roboto text-[clamp(3rem,7.2vw,7.5rem)] font-semibold uppercase leading-[0.78] tracking-[-0.075em]">
             I build with
-            <span className="block font-playfair font-normal tracking-[-0.065em] text-white/70">
+            <span className="block ml-2 font-playfair font-normal tracking-[-0.065em] text-white/70">
               motion, systems
             </span>
-            <span className="block text-[#FC2207]">and feeling.</span>
+            <span className="block ml-3 text-[#FC2207]">and feeling.</span>
           </h1>
         </div>
 

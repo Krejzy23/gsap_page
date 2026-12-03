@@ -21,10 +21,10 @@ export default function MobileReview() {
 
   return (
     <div className="w-full bg-gray-300 md:pb-10">
-      <div className="flex flex-wrap items-end justify-between gap-4 px-4 pt-6 md:px-8 md:pt-12">
+      <div className="flex flex-wrap items-end justify-between gap-4 px-4 pt-6 md:px-8 md:pt-14">
         <div>
           <p className="font-roboto text-xs uppercase tracking-[0.2em] text-black/50">
-            // Selected work
+            <span className="text-[#FC2207]">//</span> Selected work
           </p>
           <h2 className="mt-3 font-roboto text-4xl font-bold uppercase tracking-tight text-black md:text-6xl">
             Mobile apps<span className="text-[#FC2207]">.</span>
@@ -39,7 +39,7 @@ export default function MobileReview() {
       </div>
 
       <div className="grid grid-cols-2 gap-3 p-2 py-4 md:gap-5 md:py-10 lg:grid-cols-4 xl:auto-rows-fr">
-        <article className="group relative col-span-2 flex min-h-72 flex-col overflow-hidden bg-black p-5 text-white shadow-lg transition duration-500 hover:shadow-2xl lg:row-span-2">
+        <article className="group relative col-span-2 flex min-h-64 flex-col overflow-hidden bg-black p-5 text-white shadow-lg transition duration-500 hover:shadow-2xl lg:row-span-2">
           <div className="pointer-events-none absolute left-0 top-0 h-px w-0 bg-[#FC2207] transition-all duration-500 group-hover:w-full" />
           <div className="flex items-start justify-between gap-4 font-roboto text-[0.6rem] uppercase tracking-[0.18em] text-white/50 md:text-xs">
             <span>01 / Featured mobile app</span>

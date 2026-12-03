@@ -7,43 +7,63 @@ import { mobileProjects, projectTypes, slidesData } from "../constants";
 const Projects = () => {
   const { slug } = useParams();
   const [activeType, setActiveType] = useState("all");
-  const allProjects = [...slidesData, ...mobileProjects.filter((project) => project.isReady)];
+  const allProjects = [
+    ...slidesData,
+    ...mobileProjects.filter((project) => project.isReady),
+  ];
 
   if (slug) {
     const project = allProjects.find((item) => item.slug === slug);
-    return project ? <ProjectDetail project={project} projects={allProjects} /> : <Navigate to="/projects" replace />;
+    return project ? (
+      <ProjectDetail project={project} projects={allProjects} />
+    ) : (
+      <Navigate to="/projects" replace />
+    );
   }
 
-  const visibleProjects = activeType === "all"
-    ? allProjects
-    : allProjects.filter((project) => project.type === activeType);
+  const visibleProjects =
+    activeType === "all"
+      ? allProjects
+      : allProjects.filter((project) => project.type === activeType);
 
   return (
     <main className="relative isolate min-h-screen overflow-hidden bg-[#050507] pt-20 text-white">
       <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:44px_44px]" />
       <div className="pointer-events-none absolute left-[14%] top-0 h-full w-px bg-white/10" />
       <div className="pointer-events-none absolute right-[14%] top-0 h-full w-px bg-white/10" />
-      <div className="pointer-events-none absolute right-[14%] top-52 h-2.5 w-2.5 -translate-x-[45%] rounded-full bg-[#FC2207] shadow-[0_0_45px_12px_rgba(252,34,7,0.55)]" />
 
       <section className="relative mx-auto max-w-7xl px-6 pb-24 md:px-10">
-        <header className="flex items-center justify-between border-b border-white/15 py-5 font-roboto text-[0.65rem] uppercase tracking-[0.24em] text-white/45 md:text-xs">
+        <header className="relative flex items-center justify-between border-b border-white/15 py-5 font-roboto text-[0.65rem] uppercase tracking-[0.24em] text-white/45 md:text-xs">
           <span>// Selected work</span>
           <span className="hidden sm:inline">Web / Mobile</span>
           <span className="text-[#FC2207]">{allProjects.length} projects</span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 right-0 h-2 w-2 translate-y-1/2 rounded-full bg-[#FC2207] shadow-[0_0_20px_4px_rgba(252,34,7,0.5)]"
+          />
         </header>
 
         <div className="mt-14 flex flex-col justify-between gap-10 md:mt-18 md:flex-row md:items-end">
           <div>
-            <p className="text-xs uppercase tracking-[0.28em] text-[#FC2207]">Built to be used</p>
+            <p className="text-xs uppercase tracking-[0.28em] text-[#FC2207]">
+              Built to be used
+            </p>
             <h1 className="mt-5 font-roboto text-[clamp(3.7rem,8vw,8.5rem)] font-semibold uppercase leading-[0.76] tracking-[-0.08em]">
               Selected
-              <span className="block ml-5 font-playfair font-normal tracking-[-0.065em] text-white/70">projects.</span>
+              <span className="block ml-5 font-playfair font-normal tracking-[-0.065em] text-white/70">
+                projects<span className="text-[#FC2207]">.</span>
+              </span>
             </h1>
-            <p className="mt-7 max-w-xl text-base leading-relaxed text-white/60 md:text-lg">
-              Web experiences and mobile products shaped through interaction, clarity and visual rhythm.
+            <p className="mt-7 ml-8 max-w-xl text-base leading-relaxed text-white/60 md:text-lg">
+              Web experiences and mobile products shaped through interaction,
+              clarity and visual rhythm.
             </p>
           </div>
-          <div className="flex flex-wrap gap-x-5 gap-y-3 border-y border-white/15 py-4 font-roboto" role="group" aria-label="Filter projects">
+          <div
+            className="flex flex-wrap gap-x-5 gap-y-3 border-y border-white/15 py-4 font-roboto"
+            role="group"
+            aria-label="Filter projects"
+          >
             {projectTypes.map((type) => (
               <button
                 key={type.id}
@@ -52,7 +72,9 @@ const Projects = () => {
                 className={`relative py-1 text-xs uppercase tracking-[0.16em] transition ${activeType === type.id ? "text-white" : "text-white/40 hover:text-white/75"}`}
               >
                 {type.label}
-                <span className={`absolute -bottom-4 left-0 h-px bg-[#FC2207] transition-all duration-300 ${activeType === type.id ? "w-full" : "w-0"}`} />
+                <span
+                  className={`absolute -bottom-4 left-0 h-px bg-[#FC2207] transition-all duration-300 ${activeType === type.id ? "w-full" : "w-0"}`}
+                />
               </button>
             ))}
           </div>
@@ -66,9 +88,16 @@ const Projects = () => {
           </div>
         ) : (
           <div className="mt-14 border border-dashed border-white/20 bg-white/3 px-6 py-16 text-center">
-            <p className="text-xs uppercase tracking-[0.25em] text-[#FC2207]">Coming soon</p>
-            <h2 className="mt-4 font-roboto text-3xl font-bold uppercase">Mobile apps are next</h2>
-            <p className="mx-auto mt-4 max-w-lg text-white/55">Four React Native projects will appear here with device previews, case studies and links as soon as their assets are ready.</p>
+            <p className="text-xs uppercase tracking-[0.25em] text-[#FC2207]">
+              Coming soon
+            </p>
+            <h2 className="mt-4 font-roboto text-3xl font-bold uppercase">
+              Mobile apps are next
+            </h2>
+            <p className="mx-auto mt-4 max-w-lg text-white/55">
+              Four React Native projects will appear here with device previews,
+              case studies and links as soon as their assets are ready.
+            </p>
           </div>
         )}
       </section>
