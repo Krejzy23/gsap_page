@@ -35,7 +35,7 @@ export default function ProjectDetail({ project, projects }) {
       <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:44px_44px]" />
       <div className="pointer-events-none absolute left-[14%] top-0 h-full w-px bg-white/10" />
       <div className="pointer-events-none absolute right-[14%] top-0 h-full w-px bg-white/10" />
-      <div className="pointer-events-none absolute right-[14%] top-[13rem] h-2.5 w-2.5 -translate-x-[45%] rounded-full bg-[#FC2207] shadow-[0_0_45px_12px_rgba(252,34,7,0.55)]" />
+      <div className="pointer-events-none absolute right-[14%] top-52 h-2.5 w-2.5 -translate-x-[45%] rounded-full bg-[#FC2207] shadow-[0_0_45px_12px_rgba(252,34,7,0.55)]" />
 
       <section className="relative mx-auto max-w-7xl px-6 pb-20 md:px-10">
         <header className="flex items-center justify-between border-b border-white/15 py-5 font-roboto text-[0.65rem] uppercase tracking-[0.24em] text-white/45 md:text-xs">
@@ -60,6 +60,22 @@ export default function ProjectDetail({ project, projects }) {
           </div>
           <p className="border-l border-white/15 pl-6 text-base leading-relaxed text-white/65 md:pl-8 md:text-lg">
             {project.subTitle}
+            {project.languages?.length > 0 && (
+              <div className="mt-4">
+                <p className="text-xs uppercase tracking-[0.22em] text-white/45">
+                  Languages
+                </p>
+                <p className="mt-2 font-roboto text-sm uppercase tracking-[0.12em] text-white/75">
+                  {project.languages
+                    .map(
+                      (language) =>
+                        ({ cs: "Czech", en: "English" })[language] ??
+                        language.toUpperCase(),
+                    )
+                    .join(" / ")}
+                </p>
+              </div>
+            )}
           </p>
         </div>
 
@@ -76,13 +92,13 @@ export default function ProjectDetail({ project, projects }) {
           {!isMobile && (
             <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
           )}
-          <figcaption className="absolute bottom-5 left-5 z-10 font-roboto text-[0.65rem] uppercase tracking-[0.22em] text-white/45">
+          <figcaption className="absolute bottom-2 left-5 z-10 font-roboto text-[0.65rem] uppercase tracking-[0.22em] text-[#FC2207]/80">
             {project.title} / Preview
           </figcaption>
         </figure>
 
-        <div className="mt-10 grid gap-10 border-t border-white/15 pt-8 md:grid-cols-[minmax(0,1fr)_minmax(16rem,0.48fr)] md:gap-16">
-          <div>
+        <div className="relative z-0 mt-10 grid gap-10 border-t border-white/15 pt-8 before:pointer-events-none before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-[#050507] before:content-[''] md:grid-cols-[minmax(0,1fr)_minmax(16rem,0.48fr)] md:gap-16 border-b">
+          <div className="mb-5">
             <p className="text-xs uppercase tracking-[0.22em] text-white/45">
               Technology stack
             </p>
@@ -92,62 +108,58 @@ export default function ProjectDetail({ project, projects }) {
                   key={icon}
                   className="flex items-center gap-2 border border-white/15 px-3 py-2 font-roboto text-xs uppercase tracking-[0.12em] text-white/70"
                 >
-                  <img src={`/icons/${icon}`} alt="" className="h-4 w-4" />
+                  <img src={`/icons/${icon}`} alt="" className="h-5 w-5" />
                   {technologyNames[icon] ?? icon.replace(".svg", "")}
                 </span>
               ))}
             </div>
-            {project.languages?.length > 0 && (
-              <div className="mt-8">
-                <p className="text-xs uppercase tracking-[0.22em] text-white/45">Languages</p>
-                <p className="mt-3 font-roboto text-sm uppercase tracking-[0.12em] text-white/75">
-                  {project.languages.map((language) => ({ cs: "Czech", en: "English" }[language] ?? language.toUpperCase())).join(" / ")}
-                </p>
-              </div>
-            )}
           </div>
 
           {(project.live || project.git) && (
-          <div className="border-l border-white/15 pl-6 md:pl-8">
-            <p className="text-xs uppercase tracking-[0.22em] text-white/45">
-              Explore project
-            </p>
-            <div className="mt-4 border-y border-white/20">
-              {project.live && <a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between py-4 font-roboto text-xs font-semibold uppercase tracking-[0.19em] text-white transition-colors hover:text-[#FC2207]"
-              >
-                Live demo{" "}
-                <span className="text-2xl lg:mr-6 leading-none transition-transform duration-300 group-hover:translate-x-2">
-                  →
-                </span>
-              </a>}
-              {project.git && <a
-                href={project.git}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group flex items-center justify-between py-4 font-roboto text-xs font-semibold uppercase tracking-[0.19em] text-white transition-colors hover:text-[#FC2207] ${project.live ? "border-t border-white/15" : ""}`}
-              >
-                Repository{" "}
-                <span className="text-2xl lg:mr-6 leading-none transition-transform duration-300 group-hover:translate-x-2">
-                  →
-                </span>
-              </a>}
+            <div className="border-l border-white/15 mt-4 pl-6 md:pl-8">
+              <p className="text-xs uppercase tracking-[0.22em] text-white/45">
+                Explore project
+              </p>
+              <div className="mt-4 ">
+                {project.live && (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between py-4 font-roboto text-xs font-semibold uppercase tracking-[0.19em] text-white transition-colors hover:text-[#FC2207]"
+                  >
+                    Live demo{" "}
+                    <span className="text-2xl mr-20 leading-none transition-transform duration-300 group-hover:translate-x-2">
+                      →
+                    </span>
+                  </a>
+                )}
+                {project.git && (
+                  <a
+                    href={project.git}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`group flex items-center justify-between py-4 font-roboto text-xs font-semibold uppercase tracking-[0.19em] text-white transition-colors hover:text-[#FC2207] ${project.live ? "border-t border-white/15" : ""}`}
+                  >
+                    Repository{" "}
+                    <span className="text-2xl mr-20 leading-none transition-transform duration-300 group-hover:translate-x-2">
+                      →
+                    </span>
+                  </a>
+                )}
+              </div>
             </div>
-          </div>
           )}
         </div>
 
         {projects.length > 1 && (
           <nav
             className="mt-16 grid border-y border-white/15 md:grid-cols-2"
-            aria-label="Project navigation"
+            aria-label="Project navigation z-50"
           >
             <Link
               to={`/projects/${previousProject.slug}`}
-              className="group border-b border-white/15 p-6 transition hover:bg-white/[0.03] md:border-b-0 md:border-r"
+              className="group border-b border-white/15 p-6 transition hover:bg-white/3 md:border-b-0 md:border-r ml-5 md:ml-20"
             >
               <span className="text-xs uppercase tracking-[0.22em] text-white/40">
                 ← Previous project
@@ -158,7 +170,7 @@ export default function ProjectDetail({ project, projects }) {
             </Link>
             <Link
               to={`/projects/${nextProject.slug}`}
-              className="group p-6 text-right transition hover:bg-white/[0.03]"
+              className="group p-6 text-right transition hover:bg-white/3 mr-5 md:mr-20"
             >
               <span className="text-xs uppercase tracking-[0.22em] text-white/40">
                 Next project →

@@ -140,6 +140,17 @@ export const mobileProjects = [
     git: "https://github.com/Krejzy23/Gardener",
     tech: ["react.svg", "expo.svg", "typescripts.svg", "firebase.svg", "tailwind.svg"],
   },
+    {
+    slug: "Pwnagotchi Control Center",
+    type: "mobile",
+    isReady: true,
+    title: "Pwnagotchi Control Center",
+    subTitle: "An Android control center for Pwnagotchi. Monitor live telemetry, estimate battery runtime, diagnose Bluetooth connections, browse and check validity on saved captures, and manage your Pwnagotchi through a built-in SSH terminal. Connect locally over Bluetooth tethering.",
+    img: "/pictures/pwnagotchiMain.webp",
+    live: "",
+    git: "https://github.com/Krejzy23/Pwnagotchi-ControlCenter-MobileApp",
+    tech: ["react.svg", "expo.svg", "typescripts.svg", "tailwind.svg", "python.svg"],
+  },
 ];
 
 export const items = [
