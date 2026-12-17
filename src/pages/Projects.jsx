@@ -28,7 +28,7 @@ const Projects = () => {
 
   return (
     <main className="relative isolate min-h-screen overflow-hidden bg-[#050507] pt-20 text-white">
-      <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:44px_44px]" />
+      <div className="pointer-events-none absolute inset-0 opacity-30 `[background-image:linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)]` `[background-size:44px_44px]`" />
       <div className="pointer-events-none absolute left-[14%] top-0 h-full w-px bg-white/10" />
       <div className="pointer-events-none absolute right-[14%] top-0 h-full w-px bg-white/10" />
 

@@ -11,7 +11,8 @@ const technologyNames = {
   "api.svg": "API",
 };
 
-const getTechnologyName = (icon) => technologyNames[icon] ?? icon.replace(/\.svg$/i, "");
+const getTechnologyName = (icon) =>
+  technologyNames[icon] ?? icon.replace(/\.svg$/i, "");
 
 export default function MobileReview() {
   const [featured, ...otherProjects] = mobileProjects
@@ -71,11 +72,18 @@ export default function MobileReview() {
           <div className="relative z-10 mt-auto flex items-end justify-between gap-4 border-t border-white/15 pt-4">
             <div className="flex flex-wrap gap-2 md:hidden">
               {featured.tech.map((icon) => (
-                <img key={icon} src={`/icons/${icon}`} alt={getTechnologyName(icon)} className="h-4 w-4 grayscale transition duration-300 group-hover:grayscale-0 group-focus-within:grayscale-0" />
+                <img
+                  key={icon}
+                  src={`/icons/${icon}`}
+                  alt={getTechnologyName(icon)}
+                  className="h-4 w-4 grayscale transition duration-300 group-hover:grayscale-0 group-focus-within:grayscale-0"
+                />
               ))}
             </div>
             <div className="hidden flex-wrap gap-3 font-roboto text-[0.6rem] uppercase tracking-[0.14em] text-white/55 md:flex md:text-xs">
-              {featured.tech.map((icon) => <span key={icon}>{getTechnologyName(icon)}</span>)}
+              {featured.tech.map((icon) => (
+                <span key={icon}>{getTechnologyName(icon)}</span>
+              ))}
             </div>
             <Link
               to={`/projects/${featured.slug}`}
