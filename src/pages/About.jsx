@@ -82,7 +82,7 @@ const About = () => {
             </p>
 
             <div className="mt-7 flex flex-wrap gap-2 font-roboto text-[0.65rem] uppercase tracking-[0.16em] text-white/65">
-              {["React", "WebGL", "GSAP", "TypeScript"].map((technology) => (
+              {["React & React-Native", "Expo", "TypeScript", "WebGL", "GSAP", "TailWind/NativeWind" ].map((technology) => (
                 <span
                   key={technology}
                   className="border border-white/20 px-3 py-2"
