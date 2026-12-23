@@ -88,7 +88,7 @@ export default function PostCard({ title, image, tags, slug, index, mobileIcons 
       </div>
 
       <div className="mt-auto flex items-end justify-between gap-3 pt-2 md:pt-5">
-        <span className="border-b border-[#FC2207] pb-1 font-roboto text-[0.55rem] md:text-[0.6rem] uppercase tracking-[0.1em]">
+        <span className="border-b border-[#FC2207] pb-1 font-roboto text-[0.55rem] md:text-[0.6rem] uppercase tracking-widest">
           View project
         </span>
         <div className="h-14 w-16 shrink-0 overflow-hidden bg-black/10 md:h-28 md:w-32">

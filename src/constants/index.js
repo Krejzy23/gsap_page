@@ -75,10 +75,88 @@ export const slidesData = [
   },
 ];
 
+export const slidesAppData = [
+  {
+    slug: "appsec-scanner",
+    type: "webApp",
+    title: "APPSEC SCANNER",
+    subTitle:
+      "Security workspace for authorized local and GitHub projects. Runs dependency audits (npm/OSV), Semgrep, Gitleaks, and Trivy checks with live progress, persistent findings, optional AI review, and report exports.",
+    img: "/pictures/steakMain.webp",
+    align: "left",
+    theme: "dark",
+    live: "",
+    git: "https://github.com/Krejzy23/security-ai-agent",
+    tech: [
+      "react.svg",
+      "vite.svg",
+      "typescript.svg",
+      "gsap.svg",
+      "tailwind.svg",
+    ],
+  },
+  {
+    slug: "mern-blog",
+    type: "webApp",
+    title: "M.E.R.N. Blog",
+    subTitle:
+      "My personal blog written in M.E.R.N. stack with Firebase authentication, full admin dashboard with an interesting neo cyber design.",
+    img: "/pictures/mernProjects.webp",
+    align: "center",
+    theme: "dark",
+    live: "https://m-e-r-n-blog.onrender.com/",
+    git: "https://github.com/Krejzy23/M.E.R.N-blog",
+    tech: [
+      "react.svg",
+      "vite.svg",
+      "mongodb.svg",
+      "express.svg",
+      "redux.svg",
+      "firebase.svg",
+      "nodejs.svg",
+      "gsap.svg",
+      "tailwind.svg",
+    ],
+  },
+  {
+    slug: "image-ai-application",
+    type: "webApp",
+    title: "Image AI application",
+    subTitle:
+      "SaaS platform build for image processing.Offer secure payment integration by Stripe,multiple AI-powered features and user authentication handled by Clerk and database is connect to MongoDB",
+    img: "/pictures/imageAiProjects.webp",
+    align: "right",
+    theme: "dark",
+    live: "https://image-ai-nu.vercel.app/",
+    git: "https://github.com/Krejzy23/Image-Ai",
+    tech: [
+      "next.svg",
+      "typescripts.svg",
+      "clerk.svg",
+      "mongodb.svg",
+      "tailwind.svg",
+    ],
+  },
+  {
+    slug: "personal-photograph",
+    type: "webApp",
+    title: "Personal Photograph",
+    subTitle:
+      "My very first responsive design photography portfolio project with a jQuery gallery and pop-up navigation bar.",
+    img: "/pictures/photoProjects.webp",
+    align: "split",
+    theme: "image-heavy",
+    live: "https://photographer-portfolio-nine.vercel.app/",
+    git: "https://github.com/Krejzy23/Photographer_portfolio",
+    tech: ["html.svg", "css.svg", "javascript.svg", "jquery.svg"],
+  },
+];
+
 export const projectTypes = [
   { id: "all", label: "All projects" },
+  { id: "web", label: "Web page" },
+  { id: "webApp", label: "Web apps" },
   { id: "mobile", label: "Mobile apps" },
-  { id: "web", label: "Web apps" },
 ];
 
 // Complete each project, then set isReady to true to publish it in the portfolio.
@@ -286,23 +364,23 @@ export const posts = [
   {
     id: 1,
     slug: "steakhouse-restaurant",
-    title: "Restaurant page",
+    title: "Steakhouse",
     image: "/pictures/menu.webp",
     tags: ["React", "Tailwind", "GSAP", "RestAPIs"],
   },
   {
     id: 2,
-    slug: "mern-blog",
-    title: "M.E.R.N Blog",
+    slug: "meteomind",
+    title: "MeteoMind page",
     image: "/pictures/mern.webp",
-    tags: ["React", "Firebase", "Tailwind"],
+    tags: ["React", "GSAP", "Tailwind"],
   },
   {
     id: 3,
-    slug: "image-ai-application",
-    title: "IMAGE AI SAAS ",
+    slug: "metaverse",
+    title: "Metaverse ",
     image: "/pictures/imageAI.webp",
-    tags: ["Next", "Clerk", "MongoDB", "Tailwind"],
+    tags: ["Next", "Framer-Motion", "Tailwind"],
   },
   {
     id: 4,
@@ -310,6 +388,36 @@ export const posts = [
     title: "Personal Page",
     image: "/pictures/photo1.webp",
     tags: ["HTML5", "CSS3", "jQuery"],
+  },
+];
+export const postsApp = [
+  {
+    id: 1,
+    slug: "image-ai-application",
+    title: "IMAGE AI SAAS ",
+    image: "/pictures/imageAI.webp",
+    tags: ["Next", "Typescripts", "Clerk", "MongoDB", "Tailwind"],
+  },
+  {
+    id: 2,
+    slug: "mern-blog",
+    title: "M.E.R.N Blog",
+    image: "/pictures/mern.webp",
+    tags: ["React", "Express", "Firebase", "Gsap", "Tailwind"],
+  },
+  {
+    id: 3,
+    slug: "steakhouse-restaurant",
+    title: "Restaurant page",
+    image: "/pictures/menu.webp",
+    tags: ["React", "Tailwind", "GSAP", "RestAPIs"],
+  },
+  {
+    id: 4,
+    slug: "anime-list",
+    title: "Anime list",
+    image: "/pictures/photo1.webp",
+    tags: ["Next", "Typescript", "Framer-Motion", "Tailwind"],
   },
 ];
 

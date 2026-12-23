@@ -48,7 +48,7 @@ export default function Review() {
           <span className="text-[#FC2207]">//</span> Selected work
         </p>
         <h2 className="mt-3 font-roboto text-4xl font-bold uppercase tracking-tight text-black md:text-6xl">
-          Web apps<span className="text-[#FC2207]">.</span>
+          Web Page<span className="text-[#FC2207]">.</span>
         </h2>
       </div>
       <div className="grid gap-3 p-2 grid-cols-2 xl:auto-rows-fr lg:grid-cols-4 max-w-9xl mx-auto py-4 md:gap-5 md:py-10">
@@ -91,8 +91,17 @@ export default function Review() {
 
           <div className="relative z-10 mt-auto flex items-end justify-between gap-4 border-t border-white/15 pt-4">
             <div className="flex gap-2 md:hidden">
-              {[["react.svg", "React"], ["tailwind.svg", "Tailwind"], ["gsap.svg", "GSAP"]].map(([icon, label]) => (
-                <img key={icon} src={`/icons/${icon}`} alt={label} className="h-4 w-4 grayscale transition duration-300 group-hover:grayscale-0 group-focus-within:grayscale-0" />
+              {[
+                ["react.svg", "React"],
+                ["tailwind.svg", "Tailwind"],
+                ["gsap.svg", "GSAP"],
+              ].map(([icon, label]) => (
+                <img
+                  key={icon}
+                  src={`/icons/${icon}`}
+                  alt={label}
+                  className="h-4 w-4 grayscale transition duration-300 group-hover:grayscale-0 group-focus-within:grayscale-0"
+                />
               ))}
             </div>
             <div className="hidden flex-wrap gap-x-3 gap-y-1 font-roboto text-[0.6rem] uppercase tracking-[0.14em] text-white/55 md:flex md:text-xs">
@@ -125,7 +134,24 @@ export default function Review() {
               tags={post.tags}
               slug={post.slug}
               index={post.id - 1}
-              mobileIcons={post.tags.map((tag) => ({ React: "react.svg", Tailwind: "tailwind.svg", GSAP: "gsap.svg", RestAPIs: "api.svg", Firebase: "firebase.svg", Next: "next.svg", Clerk: "clerk.svg", MongoDB: "mongodb.svg", HTML5: "html.svg", CSS3: "css.svg", jQuery: "jquery.svg" }[tag])).filter(Boolean)}
+              mobileIcons={post.tags
+                .map(
+                  (tag) =>
+                    ({
+                      React: "react.svg",
+                      Tailwind: "tailwind.svg",
+                      GSAP: "gsap.svg",
+                      RestAPIs: "api.svg",
+                      Firebase: "firebase.svg",
+                      Next: "next.svg",
+                      Clerk: "clerk.svg",
+                      MongoDB: "mongodb.svg",
+                      HTML5: "html.svg",
+                      CSS3: "css.svg",
+                      jQuery: "jquery.svg",
+                    })[tag],
+                )
+                .filter(Boolean)}
             />
           </div>
         ))}

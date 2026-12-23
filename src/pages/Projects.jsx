@@ -2,13 +2,14 @@ import { useState } from "react";
 import { useParams, Navigate } from "react-router-dom";
 import ProjectCard from "../components/ProjectCard";
 import ProjectDetail from "../components/ProjectDetail";
-import { mobileProjects, projectTypes, slidesData } from "../constants";
+import { mobileProjects, projectTypes, slidesData, slidesAppData } from "../constants";
 
 const Projects = () => {
   const { slug } = useParams();
   const [activeType, setActiveType] = useState("all");
   const allProjects = [
     ...slidesData,
+    ...slidesAppData,
     ...mobileProjects.filter((project) => project.isReady),
   ];
 
@@ -35,7 +36,7 @@ const Projects = () => {
       <section className="relative mx-auto max-w-7xl px-6 pb-24 md:px-10">
         <header className="relative flex items-center justify-between border-b border-white/15 py-5 font-roboto text-[0.65rem] uppercase tracking-[0.24em] text-white/45 md:text-xs">
           <span>// Selected work</span>
-          <span className="hidden sm:inline">Web / Mobile</span>
+          <span className="hidden sm:inline">Web / Web App / Mobile</span>
           <span className="text-[#FC2207]">{allProjects.length} projects</span>
           <span
             aria-hidden="true"

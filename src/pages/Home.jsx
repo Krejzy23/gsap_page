@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Hero from "../components/Hero";
 import Review from "../components/Review";
+import AppReview from "../components/AppReview"
 import MobileReview from "../components/MobileReview";
 import Statement from "../components/Statement";
 import Focus from "../components/Focus";
@@ -44,6 +45,10 @@ const Home = () => {
 
       <section className="panel">
         <Review />
+      </section>
+
+      <section className="panel">
+        <AppReview />
       </section>
 
       <section className="panel">
