@@ -83,7 +83,7 @@ export default function Review() {
           <div className="pointer-events-none absolute bottom-0 right-0 h-[78%] w-[52%] overflow-hidden bg-black/10">
             <img
               src="/pictures/photo.webp"
-              alt=""
+              alt="photo"
               className="h-full w-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"
             />
             <div className="absolute inset-0 bg-linear-to-l from-transparent to-black/85" />

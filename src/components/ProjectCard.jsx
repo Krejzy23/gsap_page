@@ -1,12 +1,14 @@
 import { Link } from "react-router-dom";
 
 const typeLabel = {
-  web: "Web app",
+  web: "Web page",
+  webApp: "Web app",
   mobile: "Mobile app",
 };
 
 export default function ProjectCard({ project, index }) {
   const isMobile = project.type === "mobile";
+
 
   return (
     <article
@@ -17,8 +19,8 @@ export default function ProjectCard({ project, index }) {
       >
         <img
           src={project.img}
-          alt=""
-          className={`h-full w-full object-cover opacity-65 transition duration-700 group-hover:scale-105 group-hover:opacity-95 ${isMobile ? "object-center" : ""}`}
+          alt="image"
+          className={`h-full w-full object-cover opacity-40 transition duration-700 group-hover:scale-105 group-hover:opacity-95 ${isMobile ? "object-center" : ""}`}
         />
       </div>
       <div className="absolute inset-0 bg-linear-to-t from-black via-black/25 to-transparent" />

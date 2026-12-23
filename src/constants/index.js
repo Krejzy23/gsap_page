@@ -1,5 +1,24 @@
 export const slidesData = [
   {
+    slug: "photo",
+    type: "web",
+    title: "Photo studio",
+    subTitle:
+      "Personal photography studio portfolio with innovative design, animations, galleries, and video.",
+    img: "/pictures/photoMain.webp",
+    align: "left",
+    theme: "dark",
+    live: "https://photo-sand.vercel.app/",
+    git: "https://github.com/Krejzy23/photo",
+    tech: [
+      "react.svg",
+      "vite.svg",
+      "javascript.svg",
+      "gsap.svg",
+      "tailwind.svg",
+    ],
+  },
+  {
     slug: "steakhouse-restaurant",
     type: "web",
     title: "Steakhouse Restaurant",
@@ -19,46 +38,30 @@ export const slidesData = [
     ],
   },
   {
-    slug: "mern-blog",
+    slug: "meteomind",
     type: "web",
-    title: "M.E.R.N. Blog",
+    title: "MeteoMind page",
     subTitle:
-      "My personal blog written in M.E.R.N. stack with Firebase authentication, full admin dashboard with an interesting neo cyber design.",
-    img: "/pictures/mernProjects.webp",
+      "Promo landing page for MeteoMind, a mobile app for people who want to understand how atmospheric pressure and weather changes may relate to their symptoms.",
+    img: "/pictures/meteoMain.webp",
     align: "center",
     theme: "dark",
     live: "https://m-e-r-n-blog.onrender.com/",
-    git: "https://github.com/Krejzy23/M.E.R.N-blog",
-    tech: [
-      "react.svg",
-      "vite.svg",
-      "mongodb.svg",
-      "express.svg",
-      "redux.svg",
-      "nodejs.svg",
-      "gsap.svg",
-      "tailwind.svg",
-      "firebase.svg",
-    ],
+    git: "https://github.com/Krejzy23/MeteoMind",
+    tech: ["react.svg", "vite.svg", "gsap.svg", "tailwind.svg"],
   },
   {
-    slug: "image-ai-application",
+    slug: "metaverse",
     type: "web",
-    title: "Image AI application",
+    title: "Metaverse promo",
     subTitle:
-      "SaaS platform build for image processing.Offer secure payment integration by Stripe,multiple AI-powered features and user authentication handled by Clerk and database is connect to MongoDB",
-    img: "/pictures/imageAiProjects.webp",
+      "A metaverse showcase page featuring an innovative design, engaging visuals, and lightweight animations.",
+    img: "/pictures/metaMain.webp",
     align: "right",
     theme: "dark",
-    live: "https://image-ai-nu.vercel.app/",
-    git: "https://github.com/Krejzy23/Image-Ai",
-    tech: [
-      "next.svg",
-      "typescripts.svg",
-      "clerk.svg",
-      "mongodb.svg",
-      "tailwind.svg",
-    ],
+    live: "https://krejzy-verse.vercel.app/",
+    git: "https://github.com/Krejzy23/KrejzyVerse",
+    tech: ["react.svg", "vite.svg", "gsap.svg", "tailwind.svg"],
   },
   {
     slug: "personal-photograph",
@@ -90,8 +93,11 @@ export const slidesAppData = [
     tech: [
       "react.svg",
       "vite.svg",
-      "typescript.svg",
-      "gsap.svg",
+      "typescripts.svg",
+      "python.svg",
+      "ollama.svg",
+      "express.svg",
+      "sql.svg",
       "tailwind.svg",
     ],
   },
@@ -102,7 +108,7 @@ export const slidesAppData = [
     subTitle:
       "My personal blog written in M.E.R.N. stack with Firebase authentication, full admin dashboard with an interesting neo cyber design.",
     img: "/pictures/mernProjects.webp",
-    align: "center",
+    align: "left",
     theme: "dark",
     live: "https://m-e-r-n-blog.onrender.com/",
     git: "https://github.com/Krejzy23/M.E.R.N-blog",
@@ -125,7 +131,7 @@ export const slidesAppData = [
     subTitle:
       "SaaS platform build for image processing.Offer secure payment integration by Stripe,multiple AI-powered features and user authentication handled by Clerk and database is connect to MongoDB",
     img: "/pictures/imageAiProjects.webp",
-    align: "right",
+    align: "left",
     theme: "dark",
     live: "https://image-ai-nu.vercel.app/",
     git: "https://github.com/Krejzy23/Image-Ai",
@@ -138,23 +144,28 @@ export const slidesAppData = [
     ],
   },
   {
-    slug: "personal-photograph",
+    slug: "anime-list",
     type: "webApp",
-    title: "Personal Photograph",
+    title: "Anime List",
     subTitle:
       "My very first responsive design photography portfolio project with a jQuery gallery and pop-up navigation bar.",
-    img: "/pictures/photoProjects.webp",
-    align: "split",
-    theme: "image-heavy",
-    live: "https://photographer-portfolio-nine.vercel.app/",
-    git: "https://github.com/Krejzy23/Photographer_portfolio",
-    tech: ["html.svg", "css.svg", "javascript.svg", "jquery.svg"],
+    img: "/pictures/animeMain.webp",
+    align: "left",
+    theme: "dark",
+    live: "https://anime-list-beige.vercel.app/",
+    git: "https://github.com/Krejzy23/Anime_List",
+    tech: [
+      "next.svg", 
+      "typescripts.svg",
+      "motion.svg", 
+      "tailwind.svg"
+    ],
   },
 ];
 
 export const projectTypes = [
   { id: "all", label: "All projects" },
-  { id: "web", label: "Web page" },
+  { id: "web", label: "Web pages" },
   { id: "webApp", label: "Web apps" },
   { id: "mobile", label: "Mobile apps" },
 ];
@@ -162,6 +173,24 @@ export const projectTypes = [
 // Complete each project, then set isReady to true to publish it in the portfolio.
 
 export const mobileProjects = [
+  {
+    slug: "Pwnagotchi Control Center",
+    type: "mobile",
+    isReady: true,
+    title: "Pwnagotchi Control Center",
+    subTitle:
+      "An Android control center for Pwnagotchi. Monitor live telemetry, estimate battery runtime, diagnose Bluetooth connections, browse and check validity on saved captures, and manage your Pwnagotchi through a built-in SSH terminal. Connect locally over Bluetooth tethering.",
+    img: "/pictures/pwnagotchiMain.webp",
+    live: "",
+    git: "https://github.com/Krejzy23/Pwnagotchi-ControlCenter-MobileApp",
+    tech: [
+      "react.svg",
+      "expo.svg",
+      "typescripts.svg",
+      "tailwind.svg",
+      "python.svg",
+    ],
+  },
   {
     slug: "curro",
     type: "mobile",
@@ -179,24 +208,6 @@ export const mobileProjects = [
       "typescripts.svg",
       "firebase.svg",
       "tailwind.svg",
-    ],
-  },
-  {
-    slug: "Pwnagotchi Control Center",
-    type: "mobile",
-    isReady: true,
-    title: "Pwnagotchi Control Center",
-    subTitle:
-      "An Android control center for Pwnagotchi. Monitor live telemetry, estimate battery runtime, diagnose Bluetooth connections, browse and check validity on saved captures, and manage your Pwnagotchi through a built-in SSH terminal. Connect locally over Bluetooth tethering.",
-    img: "/pictures/pwnagotchiMain.webp",
-    live: "",
-    git: "https://github.com/Krejzy23/Pwnagotchi-ControlCenter-MobileApp",
-    tech: [
-      "react.svg",
-      "expo.svg",
-      "typescripts.svg",
-      "tailwind.svg",
-      "python.svg",
     ],
   },
   {
@@ -372,14 +383,14 @@ export const posts = [
     id: 2,
     slug: "meteomind",
     title: "MeteoMind page",
-    image: "/pictures/mern.webp",
+    image: "/pictures/meteo.webp",
     tags: ["React", "GSAP", "Tailwind"],
   },
   {
     id: 3,
     slug: "metaverse",
     title: "Metaverse ",
-    image: "/pictures/imageAI.webp",
+    image: "/pictures/meta.webp",
     tags: ["Next", "Framer-Motion", "Tailwind"],
   },
   {
@@ -416,7 +427,7 @@ export const postsApp = [
     id: 4,
     slug: "anime-list",
     title: "Anime list",
-    image: "/pictures/photo1.webp",
+    image: "/pictures/anime.webp",
     tags: ["Next", "Typescript", "Framer-Motion", "Tailwind"],
   },
 ];

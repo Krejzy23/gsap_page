@@ -121,7 +121,7 @@ export default function AppReview() {
             <a
               target="_blank"
               rel="noopener noreferrer"
-              href="https://photo-sand.vercel.app/"
+              href="https://github.com/Krejzy23/security-ai-agent"
               className="border-b border-[#FC2207] pb-1 font-roboto text-[0.6rem] uppercase tracking-[0.16em] transition hover:text-[#FC2207] md:text-xs"
             >
               View Project →

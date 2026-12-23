@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-const typeLabel = { web: "Web app", mobile: "Mobile app" };
+const typeLabel = { web: "Web page", webApp: "Web app", mobile: "Mobile app" };
 
 const technologyNames = {
   "api.svg": "API",
@@ -8,8 +8,11 @@ const technologyNames = {
   "css.svg": "CSS",
   "expo.svg": "Expo",
   "express.svg": "Express",
+  "ollama.svg" : "Ollama",
   "firebase.svg": "Firebase",
+  "sql.svg": "Sql",
   "gsap.svg": "GSAP",
+  "motion.svg": "Framer-Motion",
   "html.svg": "HTML",
   "javascript.svg": "JavaScript",
   "jquery.svg": "jQuery",
@@ -32,7 +35,7 @@ export default function ProjectDetail({ project, projects }) {
 
   return (
     <main className="relative isolate min-h-screen overflow-hidden bg-[#050507] pt-20 text-white">
-      <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:44px_44px]" />
+      <div className="pointer-events-none absolute inset-0 opacity-30 `[background-image:linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)]` `[background-size:44px_44px]`" />
       <div className="pointer-events-none absolute left-[14%] top-0 h-full w-px bg-white/10" />
       <div className="pointer-events-none absolute right-[14%] top-0 h-full w-px bg-white/10" />
       <div className="pointer-events-none absolute right-[14%] top-52 h-2.5 w-2.5 -translate-x-[45%] rounded-full bg-[#FC2207] shadow-[0_0_45px_12px_rgba(252,34,7,0.55)]" />

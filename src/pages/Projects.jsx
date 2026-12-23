@@ -61,7 +61,7 @@ const Projects = () => {
             </p>
           </div>
           <div
-            className="flex flex-wrap gap-x-5 gap-y-3 border-y border-white/15 py-4 font-roboto"
+            className="flex flex-wrap bg-black gap-x-5 gap-y-3 border-y border-white/15 py-4 font-roboto"
             role="group"
             aria-label="Filter projects"
           >
