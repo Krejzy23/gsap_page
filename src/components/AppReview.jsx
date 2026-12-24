@@ -162,6 +162,7 @@ export default function AppReview() {
                       Python: "python.svg",
                       Motion: "motion.svg",
                       Gemini: "gemini.svg",
+                      Liveblocks: "liveblocks.svg"
                     })[tag],
                 )
                 .filter(Boolean)}

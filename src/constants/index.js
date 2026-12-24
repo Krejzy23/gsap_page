@@ -98,7 +98,7 @@ export const slidesAppData = [
     title: "APPSEC SCANNER",
     subTitle:
       "Security workspace for authorized local and GitHub projects. Runs dependency audits (npm/OSV), Semgrep, Gitleaks, and Trivy checks with live progress, persistent findings, optional AI review, and report exports.",
-    img: "/pictures/steakMain.webp",
+    img: "/pictures/scanMain.webp",
     align: "left",
     theme: "dark",
     live: "",
@@ -190,6 +190,26 @@ export const slidesAppData = [
       "vite.svg", 
       "gemini.svg",
       "javascript.svg",
+      "tailwind.svg"
+    ],
+  },
+  {
+    slug: "live-text",
+    type: "webApp",
+    title: "Live-Text",
+    subTitle:
+      "Real-time collaborative text editor built with Next.js, Liveblocks, Lexical and Clerk.",
+    img: "/pictures/textMain.webp",
+    align: "left",
+    theme: "dark",
+    live: "https://live-text-three.vercel.app/",
+    git: "https://github.com/Krejzy23/live_text",
+    tech: [
+      "react.svg", 
+      "next.svg", 
+      "typescripts.svg",
+      "clerk.svg",
+      "liveblocks.svg",
       "tailwind.svg"
     ],
   },
@@ -428,7 +448,7 @@ export const posts = [
   {
     id: 4,
     slug: "brainwave",
-    title: "Brainwave promo",
+    title: "Brainwave",
     image: "/pictures/brain.webp",
     tags: ["React", "Javascript" ,"Framer-Motion", "Tailwind"],
   },
