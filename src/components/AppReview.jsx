@@ -149,6 +149,8 @@ export default function AppReview() {
                     ({
                       React: "react.svg",
                       Tailwind: "tailwind.svg",
+                      Typescript: "typescripts.svg",
+                      Javascript: "javascript.svg",
                       GSAP: "gsap.svg",
                       RestAPIs: "api.svg",
                       Firebase: "firebase.svg",
@@ -158,7 +160,8 @@ export default function AppReview() {
                       Express: "express.svg",
                       SQL: "sql.svg",
                       Python: "python.svg",
-                      Motion: "motion.svg"
+                      Motion: "motion.svg",
+                      Gemini: "gemini.svg",
                     })[tag],
                 )
                 .filter(Boolean)}

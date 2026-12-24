@@ -140,6 +140,8 @@ export default function Review() {
                     ({
                       React: "react.svg",
                       Tailwind: "tailwind.svg",
+                      Typescript: "typescripts.svg",
+                      Javascript: "javascript.svg",
                       GSAP: "gsap.svg",
                       RestAPIs: "api.svg",
                       Firebase: "firebase.svg",
@@ -148,6 +150,7 @@ export default function Review() {
                       MongoDB: "mongodb.svg",
                       HTML5: "html.svg",
                       CSS3: "css.svg",
+                      Motion: "motion.svg",
                       jQuery: "jquery.svg",
                     })[tag],
                 )
