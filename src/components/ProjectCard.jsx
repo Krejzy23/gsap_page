@@ -9,14 +9,9 @@ const typeLabel = {
 export default function ProjectCard({ project, index }) {
   const isMobile = project.type === "mobile";
 
-
   return (
-    <article
-      className={`group relative overflow-hidden border border-white/15 bg-white/3 transition duration-500 hover:border-[#FC2207] ${isMobile ? "md:translate-y-10" : ""}`}
-    >
-      <div
-        className={`overflow-hidden bg-neutral-900 ${isMobile ? "aspect-5/4" : "aspect-16/10"}`}
-      >
+    <article className="group relative overflow-hidden border border-white/15 bg-white/3 transition duration-500 hover:border-[#FC2207]">
+      <div className="aspect-5/4 overflow-hidden bg-neutral-900">
         <img
           src={project.img}
           alt="image"
@@ -33,15 +28,20 @@ export default function ProjectCard({ project, index }) {
           {typeLabel[project.type]}
         </span>
         {project.languages?.length > 0 && (
-          <span aria-label={`Languages: ${project.languages.join(", ").toUpperCase()}`} className="border border-white/30 bg-black/70 px-3 py-1.5 text-white/85">
+          <span
+            aria-label={`Languages: ${project.languages.join(", ").toUpperCase()}`}
+            className="border border-white/30 bg-black/70 px-3 py-1.5 text-white/85"
+          >
             {project.languages.join(" / ").toUpperCase()}
           </span>
         )}
-        <span className="font-roboto text-white/45">0{index + 1}</span>
+        <span className="font-roboto text-white/45">
+          {String(index + 1).padStart(2, "0")}
+        </span>
       </div>
 
       <span className="pointer-events-none absolute right-4 top-2 font-roboto text-[4.5rem] font-semibold leading-none tracking-widest text-white/[0.07] md:text-[6rem]">
-        0{index + 1}
+        {String(index + 1).padStart(2, "0")}
       </span>
 
       <div className="absolute inset-x-0 bottom-0 p-5 md:p-7">

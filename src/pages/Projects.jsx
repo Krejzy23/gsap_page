@@ -40,11 +40,11 @@ const Projects = () => {
           <span className="text-[#FC2207]">{allProjects.length} projects</span>
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 right-0 h-2 w-2 translate-y-1/2 rounded-full bg-[#FC2207] shadow-[0_0_20px_4px_rgba(252,34,7,0.5)]"
+            className="pointer-events-none absolute bottom-0 right-0 h-2 w-2 translate-y-1/2 rounded-full bg-[#FC2207] shadow-[0_0_45px_12px_rgba(252,34,7,0.55)]"
           />
         </header>
 
-        <div className="mt-14 flex flex-col justify-between gap-10 md:mt-18 md:flex-row md:items-end">
+        <div className="mt-14 lg:ml-24 flex flex-col justify-between gap-10 md:mt-18 md:flex-row md:items-end">
           <div>
             <p className="text-xs uppercase tracking-[0.28em] text-[#FC2207]">
               Built to be used
@@ -74,7 +74,7 @@ const Projects = () => {
               >
                 {type.label}
                 <span
-                  className={`absolute -bottom-4 left-0 h-px bg-[#FC2207] transition-all duration-300 ${activeType === type.id ? "w-full" : "w-0"}`}
+                  className={`absolute -bottom-1 md:-bottom-4 left-0 h-px bg-[#FC2207] transition-all duration-300 ${activeType === type.id ? "w-full" : "w-0"}`}
                 />
               </button>
             ))}

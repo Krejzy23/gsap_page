@@ -46,7 +46,7 @@ export const slidesData = [
     img: "/pictures/meteoMain.webp",
     align: "center",
     theme: "dark",
-    live: "https://m-e-r-n-blog.onrender.com/",
+    live: "https://meteo-mind.vercel.app/",
     git: "https://github.com/Krejzy23/MeteoMind",
     tech: ["react.svg", "vite.svg", "gsap.svg", "tailwind.svg"],
   },
@@ -216,8 +216,8 @@ export const slidesAppData = [
 ];
 
 export const projectTypes = [
-  { id: "all", label: "All projects" },
-  { id: "web", label: "Web pages" },
+  { id: "all", label: "All" },
+  { id: "web", label: "Web" },
   { id: "webApp", label: "Web apps" },
   { id: "mobile", label: "Mobile apps" },
 ];
@@ -226,7 +226,7 @@ export const projectTypes = [
 
 export const mobileProjects = [
   {
-    slug: "Pwnagotchi Control Center",
+    slug: "pwnagotchi-control-center",
     type: "mobile",
     isReady: true,
     title: "Pwnagotchi Control Center",
