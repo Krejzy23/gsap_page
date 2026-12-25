@@ -1,3 +1,31 @@
+export const projectTypes = [
+  { id: "all", label: "All" },
+  { id: "web", label: "Web" },
+  { id: "webApp", label: "Web apps" },
+  { id: "mobile", label: "Mobile apps" },
+];
+
+export const typeLabel = {
+  web: "Web page",
+  webApp: "Web app",
+  mobile: "Mobile app",
+};
+
+export const typeBadge = {
+  web: {
+    label: "Web page",
+    className: "border-green-400/60 bg-green-300/10 text-green-500",
+  },
+  webApp: {
+    label: "Web app",
+    className: "border-sky-400/60 bg-sky-300/10 text-sky-500",
+  },
+  mobile: {
+    label: "Mobile app",
+    className: "border-[#FC2207]/60 bg-[#FC2207]/10 text-[#ff755f]",
+  },
+};
+
 export const slidesData = [
   {
     slug: "photo",
@@ -175,7 +203,7 @@ export const slidesAppData = [
     ],
   },
   {
-    slug: "summarizer",
+    slug: "ai-summarizer",
     type: "webApp",
     title: "AI Summarizer",
     subTitle:
@@ -215,14 +243,7 @@ export const slidesAppData = [
   },
 ];
 
-export const projectTypes = [
-  { id: "all", label: "All" },
-  { id: "web", label: "Web" },
-  { id: "webApp", label: "Web apps" },
-  { id: "mobile", label: "Mobile apps" },
-];
 
-// Complete each project, then set isReady to true to publish it in the portfolio.
 
 export const mobileProjects = [
   {
@@ -470,8 +491,8 @@ export const postsApp = [
   },
   {
     id: 3,
-    slug: "ai-summerizer",
-    title: "AI Summerizer",
+    slug: "ai-summarizer",
+    title: "AI Summarizer",
     image: "/pictures/sumz.webp",
     tags: ["React", "Javascript", "Tailwind", "RestAPIs"],
   },

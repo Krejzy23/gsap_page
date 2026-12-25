@@ -1,13 +1,11 @@
 import { Link } from "react-router-dom";
-
-const typeLabel = {
-  web: "Web page",
-  webApp: "Web app",
-  mobile: "Mobile app",
-};
+import { typeBadge, typeLabel } from "../constants";
 
 export default function ProjectCard({ project, index }) {
+  const isWeb = project.type === "web";
+  const isWebApp = project.type === "webApp";
   const isMobile = project.type === "mobile";
+  const badge = typeBadge[project.type];
 
   return (
     <article className="group relative overflow-hidden border border-white/15 bg-white/3 transition duration-500 hover:border-[#FC2207]">
@@ -21,11 +19,9 @@ export default function ProjectCard({ project, index }) {
       <div className="absolute inset-0 bg-linear-to-t from-black via-black/25 to-transparent" />
       <div className="pointer-events-none absolute left-0 top-0 h-px w-0 bg-[#FC2207] transition-all duration-500 group-hover:w-full" />
 
-      <div className="absolute left-5 top-5 flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.2em]">
-        <span
-          className={`border px-3 py-1.5 ${isMobile ? "border-[#FC2207]/60 bg-[#FC2207]/10 text-[#ff755f]" : "border-white/30 bg-black/50 text-white/80"}`}
-        >
-          {typeLabel[project.type]}
+      <div className="absolute left-5 top-5 flex flex-wrap items-center gap-2 text-[0.5rem] md:text-xs uppercase tracking-[0.2em]">
+        <span className={`border px-3 py-1.5 ${badge.className}`}>
+          {badge.label}
         </span>
         {project.languages?.length > 0 && (
           <span

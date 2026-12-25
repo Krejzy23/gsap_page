@@ -29,23 +29,23 @@ const Projects = () => {
 
   return (
     <main className="relative isolate min-h-screen overflow-hidden bg-[#050507] pt-20 text-white">
-      <div className="pointer-events-none absolute inset-0 opacity-30 `[background-image:linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)]` `[background-size:44px_44px]`" />
+      <div className="pointer-events-none absolute inset-0 opacity-30 bg-linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px) bg-size:44px_44px" />
       <div className="pointer-events-none absolute left-[14%] top-0 h-full w-px bg-white/10" />
       <div className="pointer-events-none absolute right-[14%] top-0 h-full w-px bg-white/10" />
 
       <section className="relative mx-auto max-w-7xl px-6 pb-24 md:px-10">
-        <header className="relative flex items-center justify-between border-b border-white/15 py-5 font-roboto text-[0.65rem] uppercase tracking-[0.24em] text-white/45 md:text-xs">
+        <header className="relative flex items-center bg-[#050507] justify-between border-b border-t border-white/15 py-5 font-roboto text-[0.65rem] uppercase tracking-[0.24em] text-white/45 md:text-xs">
           <span>// Selected work</span>
           <span className="hidden sm:inline">Web / Web App / Mobile</span>
           <span className="text-[#FC2207]">{allProjects.length} projects</span>
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 right-0 h-2 w-2 translate-y-1/2 rounded-full bg-[#FC2207] shadow-[0_0_45px_12px_rgba(252,34,7,0.55)]"
+            className="pointer-events-none absolute bottom-0 right-0 h-2 w-2 translate-y-1/2 rounded-full bg-[#FC2207] shadow-[0_0_45px_18px_rgba(252,34,7,0.55)]"
           />
         </header>
 
         <div className="mt-14 lg:ml-24 flex flex-col justify-between gap-10 md:mt-18 md:flex-row md:items-end">
-          <div>
+          <div className="bg-[#050507]">
             <p className="text-xs uppercase tracking-[0.28em] text-[#FC2207]">
               Built to be used
             </p>
@@ -55,13 +55,13 @@ const Projects = () => {
                 projects<span className="text-[#FC2207]">.</span>
               </span>
             </h1>
-            <p className="mt-7 ml-8 max-w-xl text-base leading-relaxed text-white/60 md:text-lg">
+            <p className="mt-7 ml-8 max-w-xl text-sm leading-relaxed text-white/60 md:text-lg">
               Web experiences and mobile products shaped through interaction,
               clarity and visual rhythm.
             </p>
           </div>
           <div
-            className="flex flex-wrap bg-black gap-x-5 gap-y-3 border-y border-white/15 py-4 font-roboto"
+            className="flex flex-wrap justify-center items-center md:px-10 bg-black gap-x-5 gap-y-3 border-y border-white/15 py-4 font-roboto"
             role="group"
             aria-label="Filter projects"
           >
